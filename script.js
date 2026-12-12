@@ -43,8 +43,8 @@ const films = {
     poster: 'posters/AMARA.jpeg',
     description: 'A visually poetic reflection on mortality and legacy — the impermanence of life and the immortality of ideas.',
     meta: '1 MIN · DRAMA / PHILOSOPHICAL',
-    video: 'https://drive.google.com/file/d/1q131JktKOIrV32sZ-exJc4-SjCxkZOlb/preview',
-    videoType: 'drive',
+    video: 'https://www.youtube.com/embed/SX3QXQLb3rk',
+    videoType: 'youtube',
     aspectRatio: '16 / 9'
   },
 
@@ -132,15 +132,8 @@ function openFilm(film) {
   clearVideo();
 
   if (film.video && videoContainer && videoSection) {
-
-    // AMARA GOOGLE DRIVE PLAYER LAYOUT
-    if (film.videoType === 'drive') {
-      videoContainer.style.aspectRatio = 'auto';
-      videoContainer.style.minHeight = '600px';
-    } else {
-      videoContainer.style.aspectRatio = film.aspectRatio || '16 / 9';
-      videoContainer.style.minHeight = '0';
-    }
+    videoContainer.style.aspectRatio = film.aspectRatio || '16 / 9';
+    videoContainer.style.minHeight = '0';
 
     const iframe = document.createElement('iframe');
 
@@ -152,7 +145,6 @@ function openFilm(film) {
 
     videoContainer.appendChild(iframe);
     videoSection.style.display = 'block';
-
   } else if (videoSection) {
     videoSection.style.display = 'none';
   }
