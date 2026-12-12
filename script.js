@@ -1,1 +1,163 @@
-const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));document.getElementById('year').textContent=new Date().getFullYear();
+// MOBILE NAVIGATION
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+// CURRENT YEAR
+const year = document.getElementById('year');
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+// FILM INFORMATION
+const films = {
+  '16d': {
+    number: '01 / 04',
+    category: 'SHORT FILM · 2024',
+    title: '16D',
+    poster: 'posters/16D.jpeg',
+    description: 'A psychological thriller on women’s safety in India. A young woman’s heightened awareness blurs the line between what is real and imagined.',
+    meta: '17 MIN · PSYCHOLOGICAL THRILLER'
+  },
+
+  'amara': {
+    number: '02 / 04',
+    category: 'ONE MINUTE FILM · 2025',
+    title: 'AMARA',
+    poster: 'posters/AMARA.jpeg',
+    description: 'A visually poetic reflection on mortality and legacy — the impermanence of life and the immortality of ideas.',
+    meta: '1 MIN · DRAMA / PHILOSOPHICAL'
+  },
+
+  'goti': {
+    number: '03 / 04',
+    category: 'SHORT FILM · 2025',
+    title: 'GOTI',
+    poster: 'posters/GOTI.webp',
+    description: 'An ancient house with 108 sacred pillars holds fragments of a cosmic darkness. Centuries later, its seal begins to weaken.',
+    meta: '14 MIN · PHILOSOPHICAL THRILLER'
+  },
+
+  'animals': {
+    number: '04 / 04',
+    category: 'UPCOMING PROJECT',
+    title: 'ANIMALS',
+    poster: 'posters/ANIMALS.jpeg',
+    description: 'On a blizzardy night, Christy, a traveling salesman, picks up Lancy, a stranded hitchhiker. Their journey unfolds into a disturbing revelation: they are a married couple bound by violence, obsession and a shared darkness.',
+    meta: 'SCRIPT & STORYBOARD COMPLETED · SEEKING PRODUCTION SUPPORT'
+  }
+};
+
+// HALL OF FRAMES
+const posters = document.querySelectorAll('.poster');
+const detail = document.querySelector('.film-detail');
+
+const detailBack = document.querySelector('.detail-back');
+const detailClose = document.querySelector('.detail-close');
+
+function resetPosters() {
+  posters.forEach(poster => {
+    poster.classList.remove('is-expanded');
+    poster.setAttribute('aria-pressed', 'false');
+
+    const action = poster.querySelector('.poster-action');
+    if (action) {
+      action.textContent = 'ENTER THE FRAME ↗';
+    }
+  });
+}
+
+function openFilm(film) {
+  if (!detail || !film) return;
+
+  const image = detail.querySelector('.detail-poster');
+  const number = detail.querySelector('.detail-number');
+  const category = detail.querySelector('.detail-category');
+  const title = detail.querySelector('.detail-title');
+  const description = detail.querySelector('.detail-description');
+  const meta = detail.querySelector('.detail-meta');
+
+  if (image) {
+    image.src = film.poster;
+    image.alt = film.title + ' original film poster';
+  }
+
+  if (number) number.textContent = film.number;
+  if (category) category.textContent = film.category;
+  if (title) title.textContent = film.title;
+  if (description) description.textContent = film.description;
+  if (meta) meta.textContent = film.meta;
+
+  detail.classList.add('is-open');
+  detail.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('detail-open');
+}
+
+function closeFilm() {
+  if (!detail) return;
+
+  detail.classList.remove('is-open');
+  detail.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('detail-open');
+
+  resetPosters();
+}
+
+posters.forEach(poster => {
+  poster.setAttribute('aria-pressed', 'false');
+
+  poster.addEventListener('click', () => {
+    const filmId = poster.dataset.film;
+    const film = films[filmId];
+
+    if (!film) return;
+
+    // First tap: expand the poster.
+    if (!poster.classList.contains('is-expanded')) {
+      resetPosters();
+
+      poster.classList.add('is-expanded');
+      poster.setAttribute('aria-pressed', 'true');
+
+      const action = poster.querySelector('.poster-action');
+      if (action) {
+        action.textContent = 'TAP AGAIN TO ENTER ↗';
+      }
+
+      return;
+    }
+
+    // Second tap: enter the film experience.
+    openFilm(film);
+  });
+});
+
+// BACK AND CLOSE BUTTONS
+if (detailBack) {
+  detailBack.addEventListener('click', closeFilm);
+}
+
+if (detailClose) {
+  detailClose.addEventListener('click', closeFilm);
+}
+
+// ESCAPE KEY
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && detail?.classList.contains('is-open')) {
+    closeFilm();
+  }
+});
+
