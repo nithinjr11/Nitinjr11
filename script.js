@@ -32,7 +32,8 @@ const films = {
     description: 'A psychological thriller on women’s safety in India. A young woman’s heightened awareness blurs the line between what is real and imagined.',
     meta: '17 MIN · PSYCHOLOGICAL THRILLER',
     video: 'https://www.youtube.com/embed/8EHMwYhbXgs',
-    videoType: 'youtube'
+    videoType: 'youtube',
+    aspectRatio: '16 / 9'
   },
 
   'amara': {
@@ -43,7 +44,8 @@ const films = {
     description: 'A visually poetic reflection on mortality and legacy — the impermanence of life and the immortality of ideas.',
     meta: '1 MIN · DRAMA / PHILOSOPHICAL',
     video: 'https://drive.google.com/file/d/1q131JktKOIrV32sZ-exJc4-SjCxkZOlb/preview',
-    videoType: 'drive'
+    videoType: 'drive',
+    aspectRatio: '16 / 9'
   },
 
   'goti': {
@@ -54,7 +56,8 @@ const films = {
     description: 'An ancient house with 108 sacred pillars holds fragments of a cosmic darkness. Centuries later, its seal begins to weaken.',
     meta: '14 MIN · PHILOSOPHICAL THRILLER',
     video: 'https://www.youtube.com/embed/02mrS2ZOCfk',
-    videoType: 'youtube'
+    videoType: 'youtube',
+    aspectRatio: '4 / 3'
   },
 
   'animals': {
@@ -65,7 +68,8 @@ const films = {
     description: 'On a blizzardy night, Christy, a traveling salesman, picks up Lancy, a stranded hitchhiker. Their journey unfolds into a disturbing revelation: they are a married couple bound by violence, obsession and a shared darkness.',
     meta: 'SCRIPT & STORYBOARD COMPLETED · SEEKING PRODUCTION SUPPORT',
     video: null,
-    videoType: null
+    videoType: null,
+    aspectRatio: null
   }
 };
 
@@ -86,6 +90,7 @@ function resetPosters() {
     poster.setAttribute('aria-pressed', 'false');
 
     const action = poster.querySelector('.poster-action');
+
     if (action) {
       action.textContent = 'ENTER THE FRAME ↗';
     }
@@ -96,6 +101,7 @@ function resetPosters() {
 function clearVideo() {
   if (videoContainer) {
     videoContainer.innerHTML = '';
+    videoContainer.style.aspectRatio = '16 / 9';
   }
 }
 
@@ -125,6 +131,9 @@ function openFilm(film) {
   clearVideo();
 
   if (film.video && videoContainer && videoSection) {
+    // APPLY THE FILM'S ORIGINAL FRAME RATIO
+    videoContainer.style.aspectRatio = film.aspectRatio || '16 / 9';
+
     const iframe = document.createElement('iframe');
 
     iframe.src = film.video;
