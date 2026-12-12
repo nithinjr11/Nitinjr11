@@ -102,6 +102,7 @@ function clearVideo() {
   if (videoContainer) {
     videoContainer.innerHTML = '';
     videoContainer.style.aspectRatio = '16 / 9';
+    videoContainer.style.minHeight = '0';
   }
 }
 
@@ -131,8 +132,15 @@ function openFilm(film) {
   clearVideo();
 
   if (film.video && videoContainer && videoSection) {
-    // APPLY THE FILM'S ORIGINAL FRAME RATIO
-    videoContainer.style.aspectRatio = film.aspectRatio || '16 / 9';
+
+    // AMARA GOOGLE DRIVE PLAYER LAYOUT
+    if (film.videoType === 'drive') {
+      videoContainer.style.aspectRatio = 'auto';
+      videoContainer.style.minHeight = '600px';
+    } else {
+      videoContainer.style.aspectRatio = film.aspectRatio || '16 / 9';
+      videoContainer.style.minHeight = '0';
+    }
 
     const iframe = document.createElement('iframe');
 
@@ -144,6 +152,7 @@ function openFilm(film) {
 
     videoContainer.appendChild(iframe);
     videoSection.style.display = 'block';
+
   } else if (videoSection) {
     videoSection.style.display = 'none';
   }
