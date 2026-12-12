@@ -30,7 +30,9 @@ const films = {
     title: '16D',
     poster: 'posters/16D.jpeg',
     description: 'A psychological thriller on women’s safety in India. A young woman’s heightened awareness blurs the line between what is real and imagined.',
-    meta: '17 MIN · PSYCHOLOGICAL THRILLER'
+    meta: '17 MIN · PSYCHOLOGICAL THRILLER',
+    video: 'https://www.youtube.com/embed/8EHMwYhbXgs',
+    videoType: 'youtube'
   },
 
   'amara': {
@@ -39,7 +41,9 @@ const films = {
     title: 'AMARA',
     poster: 'posters/AMARA.jpeg',
     description: 'A visually poetic reflection on mortality and legacy — the impermanence of life and the immortality of ideas.',
-    meta: '1 MIN · DRAMA / PHILOSOPHICAL'
+    meta: '1 MIN · DRAMA / PHILOSOPHICAL',
+    video: 'https://drive.google.com/file/d/1q131JktKOIrV32sZ-exJc4-SjCxkZOlb/preview',
+    videoType: 'drive'
   },
 
   'goti': {
@@ -48,7 +52,9 @@ const films = {
     title: 'GOTI',
     poster: 'posters/GOTI.webp',
     description: 'An ancient house with 108 sacred pillars holds fragments of a cosmic darkness. Centuries later, its seal begins to weaken.',
-    meta: '14 MIN · PHILOSOPHICAL THRILLER'
+    meta: '14 MIN · PHILOSOPHICAL THRILLER',
+    video: 'https://www.youtube.com/embed/02mrS2ZOCfk',
+    videoType: 'youtube'
   },
 
   'animals': {
@@ -57,7 +63,9 @@ const films = {
     title: 'ANIMALS',
     poster: 'posters/ANIMALS.jpeg',
     description: 'On a blizzardy night, Christy, a traveling salesman, picks up Lancy, a stranded hitchhiker. Their journey unfolds into a disturbing revelation: they are a married couple bound by violence, obsession and a shared darkness.',
-    meta: 'SCRIPT & STORYBOARD COMPLETED · SEEKING PRODUCTION SUPPORT'
+    meta: 'SCRIPT & STORYBOARD COMPLETED · SEEKING PRODUCTION SUPPORT',
+    video: null,
+    videoType: null
   }
 };
 
@@ -68,6 +76,10 @@ const detail = document.querySelector('.film-detail');
 const detailBack = document.querySelector('.detail-back');
 const detailClose = document.querySelector('.detail-close');
 
+const videoSection = document.getElementById('detail-video-section');
+const videoContainer = document.getElementById('detail-video');
+
+// RESET POSTERS
 function resetPosters() {
   posters.forEach(poster => {
     poster.classList.remove('is-expanded');
@@ -80,6 +92,14 @@ function resetPosters() {
   });
 }
 
+// CLEAR VIDEO
+function clearVideo() {
+  if (videoContainer) {
+    videoContainer.innerHTML = '';
+  }
+}
+
+// OPEN FILM
 function openFilm(film) {
   if (!detail || !film) return;
 
@@ -101,11 +121,31 @@ function openFilm(film) {
   if (description) description.textContent = film.description;
   if (meta) meta.textContent = film.meta;
 
+  // VIDEO PLAYER
+  clearVideo();
+
+  if (film.video && videoContainer && videoSection) {
+    const iframe = document.createElement('iframe');
+
+    iframe.src = film.video;
+    iframe.title = film.title + ' film player';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.loading = 'lazy';
+
+    videoContainer.appendChild(iframe);
+    videoSection.style.display = 'block';
+  } else if (videoSection) {
+    videoSection.style.display = 'none';
+  }
+
+  // OPEN DETAIL SCREEN
   detail.classList.add('is-open');
   detail.setAttribute('aria-hidden', 'false');
   document.body.classList.add('detail-open');
 }
 
+// CLOSE FILM
 function closeFilm() {
   if (!detail) return;
 
@@ -113,9 +153,11 @@ function closeFilm() {
   detail.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('detail-open');
 
+  clearVideo();
   resetPosters();
 }
 
+// POSTER INTERACTION
 posters.forEach(poster => {
   poster.setAttribute('aria-pressed', 'false');
 
@@ -125,7 +167,7 @@ posters.forEach(poster => {
 
     if (!film) return;
 
-    // First tap: expand the poster.
+    // FIRST TAP: EXPAND POSTER
     if (!poster.classList.contains('is-expanded')) {
       resetPosters();
 
@@ -133,6 +175,7 @@ posters.forEach(poster => {
       poster.setAttribute('aria-pressed', 'true');
 
       const action = poster.querySelector('.poster-action');
+
       if (action) {
         action.textContent = 'TAP AGAIN TO ENTER ↗';
       }
@@ -140,12 +183,12 @@ posters.forEach(poster => {
       return;
     }
 
-    // Second tap: enter the film experience.
+    // SECOND TAP: OPEN FILM
     openFilm(film);
   });
 });
 
-// BACK AND CLOSE BUTTONS
+// BACK BUTTON
 if (detailBack) {
   detailBack.addEventListener('click', closeFilm);
 }
@@ -160,4 +203,3 @@ document.addEventListener('keydown', event => {
     closeFilm();
   }
 });
-
