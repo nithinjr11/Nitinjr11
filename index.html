@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -32,7 +32,11 @@
 
     <a class="brand" href="#home">NR<span>.</span></a>
 
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">MENU <i></i></button>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+
+      MENU <i></i>
+
+    </button>
 
     <nav class="nav">
 
@@ -68,7 +72,11 @@
 
         <p class="hero-line">STORIES THAT BLEED EMOTION<br>AND BREATHE TRUTH.</p>
 
-        <a class="discover" href="#about"><span>ENTER MY WORLD</span><b>↓</b></a>
+        <a class="discover" href="#about">
+
+          <span>ENTER MY WORLD</span><b>↓</b>
+
+        </a>
 
       </div>
 
@@ -124,6 +132,18 @@
 
       </div>
 
+      <div class="portrait-gallery">
+
+        <img src="portraits/portrait-main.jpg.jpg" alt="Nithin Rao">
+
+        <img src="portraits/portrait-2.jpg.PNG" alt="Nithin Rao portrait">
+
+        <img src="portraits/portrait-3.jpg.PNG" alt="Nithin Rao portrait">
+
+        <img src="portraits/portrait-4.jpg.jpg" alt="Nithin Rao portrait">
+
+      </div>
+
     </section>
 
     <!-- HALL OF FRAMES -->
@@ -158,7 +178,7 @@
 
         <button class="poster poster-a" type="button" data-film="16d" aria-label="Explore 16D">
 
-          <img src="posters/16D.jpeg" alt="Original 16D film poster">
+          <img src="posters/16D.jpeg" alt="16D original film poster">
 
           <span class="poster-overlay">
 
@@ -180,7 +200,7 @@
 
         <button class="poster poster-b" type="button" data-film="amara" aria-label="Explore AMARA">
 
-          <img src="posters/AMARA.jpeg" alt="Original AMARA film poster">
+          <img src="posters/AMARA.jpeg" alt="AMARA original film poster">
 
           <span class="poster-overlay">
 
@@ -202,7 +222,7 @@
 
         <button class="poster poster-c" type="button" data-film="goti" aria-label="Explore GOTI">
 
-          <img src="posters/GOTI.webp" alt="Original GOTI film poster">
+          <img src="posters/GOTI.webp" alt="GOTI original film poster">
 
           <span class="poster-overlay">
 
@@ -224,7 +244,7 @@
 
         <button class="poster poster-d" type="button" data-film="animals" aria-label="Explore ANIMALS">
 
-          <img src="posters/ANIMALS.jpeg" alt="Original ANIMALS project poster">
+          <img src="posters/ANIMALS.jpeg" alt="ANIMALS project poster">
 
           <span class="poster-overlay">
 
@@ -266,7 +286,7 @@
 
         <button class="detail-back" type="button">← BACK TO HALL OF FRAMES</button>
 
-        <!-- VIDEO PLAYER -->
+        <!-- VIDEO COLLECTION -->
 
         <div class="detail-video-section" id="detail-video-section">
 
@@ -274,15 +294,11 @@
 
             <span>THE FILM</span>
 
-            <span class="detail-video-label">NOW PLAYING</span>
+            <span class="detail-video-label">WATCH</span>
 
           </div>
 
-          <div class="detail-video-wrap" id="detail-video-wrap">
-
-            <div class="detail-video" id="detail-video"></div>
-
-          </div>
+          <div id="detail-video-list" class="detail-video-list"></div>
 
         </div>
 
@@ -314,7 +330,23 @@
 
         </div>
 
-        <!-- STORYBOARD GALLERY - IMAGES TO BE ADDED LATER -->
+        <!-- ADDITIONAL POSTERS -->
+
+        <div class="detail-extra-posters" id="detail-extra-posters">
+
+          <div class="detail-video-heading">
+
+            <span>THE POSTER ARCHIVE</span>
+
+            <span>ALTERNATE ARTWORK</span>
+
+          </div>
+
+          <div class="extra-poster-gallery" id="extra-poster-gallery"></div>
+
+        </div>
+
+        <!-- STORYBOARD -->
 
         <div class="detail-storyboard" id="detail-storyboard">
 
@@ -326,11 +358,45 @@
 
           </div>
 
-          <div class="storyboard-gallery" id="storyboard-gallery">
+          <div class="storyboard-gallery" id="storyboard-gallery"></div>
 
-            <!-- Your original storyboard images will be added here. -->
+        </div>
+
+        <!-- BEHIND THE LENS -->
+
+        <div class="detail-bts" id="detail-bts">
+
+          <div class="detail-video-heading">
+
+            <span>BEHIND THE LENS</span>
+
+            <span>ON SET · IN BETWEEN FRAMES</span>
 
           </div>
+
+          <div class="bts-gallery" id="bts-gallery"></div>
+
+        </div>
+
+        <!-- SCREENPLAY -->
+
+        <div class="detail-screenplay" id="detail-screenplay">
+
+          <div class="detail-video-heading">
+
+            <span>FROM THE WRITER'S DESK</span>
+
+            <span>SCREENPLAY / SCRIPT</span>
+
+          </div>
+
+          <a class="screenplay-link" id="screenplay-link" href="#" target="_blank" rel="noreferrer">
+
+            <span>READ THE SCREENPLAY</span>
+
+            <span>OPEN PDF ↗</span>
+
+          </a>
 
         </div>
 
@@ -416,7 +482,13 @@
 
       <div class="upcoming-grid">
 
-        <p class="status">SCRIPT & STORYBOARD COMPLETED<br><b>SEEKING PRODUCTION SUPPORT</b></p>
+        <p class="status">
+
+          SCRIPT & STORYBOARD COMPLETED<br>
+
+          <b>SEEKING PRODUCTION SUPPORT</b>
+
+        </p>
 
         <p>On a blizzardy night, Christy, a traveling salesman, picks up Lancy, a stranded hitchhiker. Their journey unfolds into a disturbing revelation: they are a married couple bound by violence, obsession and a shared darkness.</p>
 
@@ -446,7 +518,7 @@
 
           <p>Visual planning, shot design and translating ideas into images.</p>
 
-          <div class="asset-placeholder">YOUR STORYBOARD ARTWORK</div>
+          <div class="asset-placeholder">STORYBOARD WORK</div>
 
         </article>
 
@@ -458,7 +530,7 @@
 
           <p>Selected compositions, visual experiments and moments from the films.</p>
 
-          <div class="asset-placeholder">YOUR FILM FRAMES</div>
+          <div class="asset-placeholder">FILM FRAMES</div>
 
         </article>
 
@@ -470,7 +542,7 @@
 
           <p>Original concepts, scripts and stories developed for the screen.</p>
 
-          <div class="asset-placeholder">YOUR SCRIPT EXCERPTS</div>
+          <div class="asset-placeholder">SCRIPT DEVELOPMENT</div>
 
         </article>
 
@@ -482,9 +554,33 @@
 
           <p>Set experiences, collaboration and the process of bringing a story to life.</p>
 
-          <div class="asset-placeholder">YOUR BTS PHOTOGRAPHS</div>
+          <div class="asset-placeholder">BEHIND THE SCENES</div>
 
         </article>
+
+      </div>
+
+    </section>
+
+    <!-- FRAMES FROM MY WORLD -->
+
+    <section class="world-frames section-pad" id="frames-from-my-world">
+
+      <div class="section-index">06 / SELECTED VISUALS</div>
+
+      <p class="eyebrow">A MOMENT OUTSIDE THE STORY</p>
+
+      <h2>Frames from <em>my world.</em></h2>
+
+      <div class="world-frame-gallery">
+
+        <img src="frames/IMG_0892_Original.jpeg" alt="Selected cinematic frame">
+
+        <img src="frames/IMG_6138.jpeg" alt="Selected cinematic frame">
+
+        <img src="frames/IMG_6139.jpeg" alt="Selected cinematic frame">
+
+        <img src="frames/IMG_9114_Original.jpeg" alt="Selected cinematic frame">
 
       </div>
 
@@ -494,7 +590,7 @@
 
     <section class="journey section-pad">
 
-      <div class="section-index">06 / THE JOURNEY</div>
+      <div class="section-index">07 / THE JOURNEY</div>
 
       <p class="eyebrow">LEARNING BY MAKING</p>
 
@@ -544,243 +640,165 @@
 
     <section class="screenings section-pad" id="screenings">
 
-      <div class="section-index">07 / THE JOURNEY CONTINUES</div>
+      <div class="section-index">08 / THE JOURNEY CONTINUES</div>
 
       <p class="eyebrow">SCREENINGS · FESTIVALS · RECOGNITION</p>
 
       <h2>Where the stories <em>travel.</em></h2>
 
-      <p class="screening-note">This archive is ready for your festival selections, screening photographs, laurels and awards. We will add each verified entry with its original artwork.</p>
+      <p class="screening-note">A growing archive of festival selections, screenings, recognition and the journeys these stories take.</p>
 
       <div class="laurel-placeholder">FESTIVAL LAURELS & SCREENING ARTWORK</div>
 
     </section>
 
-<!-- CONTACT -->
+    <!-- CONTACT -->
 
-<footer class="contact section-pad" id="contact">
+    <footer class="contact section-pad" id="contact">
 
-  <div class="section-index">08 / THE NEXT FRAME</div>
+      <div class="section-index">09 / THE NEXT FRAME</div>
 
-  <p class="eyebrow">THE NEXT STORY STARTS HERE</p>
+      <p class="eyebrow">THE NEXT STORY STARTS HERE</p>
 
-  <h2>DIRECTORIAL<br><em>INQUIRY.</em></h2>
+      <h2>DIRECTORIAL<br><em>INQUIRY.</em></h2>
 
-  <div class="contact-intro">
+      <div class="contact-intro">
 
-    <p class="contact-headline">Every great story begins with a conversation.</p>
+        <p class="contact-headline">Every great story begins with a conversation.</p>
 
-    <p class="contact-description">
+        <p class="contact-description">
 
-      Have a story to tell, a film to make, or an idea worth bringing to life?
+          Have a story to tell, a film to make, or an idea worth bringing to life?
 
-      I'd love to hear about it.
+          I'd love to hear about it.
 
-    </p>
-
-  </div>
-
-  <div class="contact-details">
-
-    <a class="email" href="mailto:nithinraomechineni@gmail.com">
-
-      nithinraomechineni@gmail.com ↗
-
-    </a>
-
-    <a class="phone" href="tel:+917780588801">
-
-      +91 7780588801 ↗
-
-    </a>
-
-  </div>
-
-  <form
-
-    class="inquiry-form"
-
-    id="inquiry-form"
-
-    action="https://formspree.io/f/mgaykrwe"
-
-    method="POST"
-
-  >
-
-    <input
-
-      type="hidden"
-
-      name="_subject"
-
-      value="New Portfolio Inquiry — Nithin Rao"
-
-    >
-
-    <!-- Spam protection -->
-
-    <input
-
-      type="text"
-
-      name="_gotcha"
-
-      class="form-honeypot"
-
-      tabindex="-1"
-
-      autocomplete="off"
-
-      aria-hidden="true"
-
-    >
-
-    <div class="form-grid">
-
-      <div class="form-field">
-
-        <label for="contact-name">YOUR NAME *</label>
-
-        <input
-
-          type="text"
-
-          id="contact-name"
-
-          name="name"
-
-          placeholder="Your full name"
-
-          autocomplete="name"
-
-          required
-
-        >
+        </p>
 
       </div>
 
-      <div class="form-field">
+      <div class="contact-details">
 
-        <label for="contact-email">EMAIL ADDRESS *</label>
+        <a class="email" href="mailto:nithinraomechineni@gmail.com">
 
-        <input
+          nithinraomechineni@gmail.com ↗
 
-          type="email"
+        </a>
 
-          id="contact-email"
+        <a class="phone" href="tel:+917780588801">
 
-          name="email"
+          +91 7780588801 ↗
 
-          placeholder="you@example.com"
-
-          autocomplete="email"
-
-          required
-
-        >
+        </a>
 
       </div>
 
-      <div class="form-field">
+      <form class="inquiry-form" id="inquiry-form"
 
-        <label for="contact-role">ROLE / ORGANISATION</label>
+        action="https://formspree.io/f/mgaykrwe" method="POST">
 
-        <input
+        <input type="hidden" name="_subject" value="New Portfolio Inquiry — Nithin Rao">
 
-          type="text"
+        <input type="text" name="_gotcha" class="form-honeypot"
 
-          id="contact-role"
+          tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          name="role_or_organisation"
+        <div class="form-grid">
 
-          placeholder="Producer, Studio, Writer, Actor..."
+          <div class="form-field">
 
-        >
+            <label for="contact-name">YOUR NAME *</label>
+
+            <input type="text" id="contact-name" name="name"
+
+              placeholder="Your full name" autocomplete="name" required>
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="contact-email">EMAIL ADDRESS *</label>
+
+            <input type="email" id="contact-email" name="email"
+
+              placeholder="you@example.com" autocomplete="email" required>
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="contact-role">ROLE / ORGANISATION</label>
+
+            <input type="text" id="contact-role" name="role_or_organisation"
+
+              placeholder="Producer, Studio, Writer, Actor...">
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="contact-type">INQUIRY TYPE *</label>
+
+            <select id="contact-type" name="inquiry_type" required>
+
+              <option value="" disabled selected>Select an inquiry</option>
+
+              <option value="Directorial Assignment">Directorial Assignment</option>
+
+              <option value="Screenplay and Story Collaboration">Screenplay & Story Collaboration</option>
+
+              <option value="Festival / Screening Invitation">Festival / Screening Invitation</option>
+
+              <option value="Director of Photography Collaboration">Cinematography / DOP Collaboration</option>
+
+              <option value="Editing Collaboration">Editing Collaboration</option>
+
+              <option value="General Enquiry">General Enquiry</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <div class="form-field message-field">
+
+          <label for="contact-message">MESSAGE / PROJECT DETAILS *</label>
+
+          <textarea id="contact-message" name="message" rows="6"
+
+            placeholder="Share your concept, logline, synopsis, project timeline or pitch details. Looking to collaborate? Tell me about the role and the vision behind it."
+
+            required></textarea>
+
+        </div>
+
+        <p class="form-privacy">Your details will only be used to respond to your inquiry.</p>
+
+        <button class="submit-inquiry" type="submit">
+
+          <span>SEND YOUR INQUIRY</span>
+
+          <span class="submit-arrow">↗</span>
+
+        </button>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="footer-bottom">
+
+        <span>NITHIN RAO · WRITER / DIRECTOR</span>
+
+        <a href="https://instagram.com/nithinnn.rao" target="_blank" rel="noreferrer">@nithinnn.rao ↗</a>
+
+        <a href="#home" class="back-to-top">BACK TO TOP ↑</a>
+
+        <span>© <span id="year"></span></span>
 
       </div>
 
-      <div class="form-field">
-
-        <label for="contact-type">INQUIRY TYPE *</label>
-
-        <select id="contact-type" name="inquiry_type" required>
-
-          <option value="" disabled selected>Select an inquiry</option>
-
-          <option value="Directorial Assignment">Directorial Assignment</option>
-
-          <option value="Screenplay and Story Collaboration">Screenplay & Story Collaboration</option>
-
-          <option value="Festival / Screening Invitation">Festival / Screening Invitation</option>
-
-          <option value="Director of Photography Collaboration">Cinematography / DOP Collaboration</option>
-
-          <option value="Editing Collaboration">Editing Collaboration</option>
-
-          <option value="General Enquiry">General Enquiry</option>
-
-        </select>
-
-      </div>
-
-    </div>
-
-    <div class="form-field message-field">
-
-      <label for="contact-message">MESSAGE / PROJECT DETAILS *</label>
-
-      <textarea
-
-        id="contact-message"
-
-        name="message"
-
-        rows="6"
-
-        placeholder="Share your concept, logline, synopsis, project timeline or pitch details. Looking to collaborate? Tell me about the role and the vision behind it."
-
-        required
-
-      ></textarea>
-
-    </div>
-
-    <p class="form-privacy">
-
-      Your details will only be used to respond to your inquiry.
-
-    </p>
-
-    <button class="submit-inquiry" type="submit">
-
-      <span>SEND YOUR INQUIRY</span>
-
-      <span class="submit-arrow">↗</span>
-
-    </button>
-
-    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-
-  </form>
-
-  <div class="footer-bottom">
-
-    <span>NITHIN RAO · WRITER / DIRECTOR</span>
-
-    <a href="https://instagram.com/nithinnn.rao" target="_blank" rel="noreferrer">
-
-      @nithinnn.rao ↗
-
-    </a>
-
-    <a href="#home" class="back-to-top">BACK TO TOP ↑</a>
-
-    <span>© <span id="year"></span></span>
-
-  </div>
-
-</footer>
+    </footer>
 
   </main>
 
