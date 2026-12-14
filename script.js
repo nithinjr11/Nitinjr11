@@ -213,3 +213,49 @@ document.addEventListener('keydown', event => {
     closeFilm();
   }
 });
+// CONTACT FORM — FORMSPREE
+const inquiryForm = document.getElementById('inquiry-form');
+const formStatus = document.getElementById('form-status');
+
+if (inquiryForm && formStatus) {
+  inquiryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const submitButton = inquiryForm.querySelector('.submit-inquiry');
+    const submitText = submitButton.querySelector('span');
+
+    submitButton.disabled = true;
+    submitText.textContent = 'SENDING...';
+
+    formStatus.textContent = '';
+    formStatus.classList.remove('error');
+
+    try {
+      const response = await fetch(inquiryForm.action, {
+        method: 'POST',
+        body: new FormData(inquiryForm),
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        inquiryForm.reset();
+        formStatus.textContent =
+          'Inquiry received. Thank you for reaching out.';
+
+      } else {
+        throw new Error('Submission failed');
+      }
+
+    } catch (error) {
+      formStatus.textContent =
+        'Something went wrong. Please try again or email me directly.';
+      formStatus.classList.add('error');
+
+    } finally {
+      submitButton.disabled = false;
+      submitText.textContent = 'SEND YOUR INQUIRY';
+    }
+  });
+}
