@@ -1611,6 +1611,100 @@ a:focus-visible {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    transition-duration: .01ms !important; 
+  }
+}
+
+/* =================================
+   FESTIVAL & RECOGNITION
+================================= */
+
+.recognition-intro {
+  margin: 55px 0 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.recognition-intro span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.recognition-list {
+  border-top: 1px solid var(--line);
+}
+
+.recognition-entry {
+  padding: 38px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.recognition-type {
+  display: block;
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  margin-bottom: 13px;
+}
+
+.recognition-entry h3 {
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.recognition-entry p {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.recognition-entry .recognition-location {
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+
+.recognition-entry ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  list-style: none;
+  padding: 18px 0 0;
+  margin: 0;
+}
+
+.recognition-entry li {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  line-height: 1.8;
+}
+
+.recognition-entry li::before {
+  content: "— ";
+  color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .recognition-intro {
+    margin-top: 35px;
+  }
+
+  .recognition-entry {
+    padding: 28px 0;
+  }
+
+  .recognition-entry ul {
+    gap: 8px 18px;
   }
 }
