@@ -1,14 +1,21 @@
+// ==========================================
+// NITHIN RAO — FILMMAKER PORTFOLIO
+// Main website interactions and film content
+// ==========================================
+
+
 // MOBILE NAVIGATION
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
 if (toggle && nav) {
   toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
+    const isOpen = nav.classList.toggle('open');
+
+    toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  document.querySelectorAll('.nav a').forEach(link => {
+  nav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
@@ -16,74 +23,188 @@ if (toggle && nav) {
   });
 }
 
+
 // CURRENT YEAR
 const year = document.getElementById('year');
+
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// FILM INFORMATION
+
+// ==========================================
+// FILM INFORMATION AND MEDIA LIBRARY
+// ==========================================
+
 const films = {
   '16d': {
     number: '01 / 04',
     category: 'SHORT FILM · 2024',
     title: '16D',
     poster: 'posters/16D.jpeg',
-    description: 'A psychological thriller on women’s safety in India. A young woman’s heightened awareness blurs the line between what is real and imagined.',
+    description:
+      'A psychological thriller exploring women’s safety in India. A young woman’s heightened awareness blurs the line between what is real and imagined.',
     meta: '17 MIN · PSYCHOLOGICAL THRILLER',
-    video: 'https://www.youtube.com/embed/8EHMwYhbXgs',
-    videoType: 'youtube',
-    aspectRatio: '16 / 9'
+
+    videos: [
+      {
+        title: 'THE FILM · FULL VERSION',
+        type: 'youtube',
+        src: 'https://www.youtube.com/embed/8EHMwYhbXgs'
+      },
+      {
+        title: 'OFFICIAL TEASER',
+        type: 'youtube',
+        src: 'https://www.youtube.com/embed/jE5aTbyn1p0'
+      },
+      {
+        title: 'STORYBOARD · VIDEO',
+        type: 'mp4',
+        src: 'storyboards/16d-storyboard-video.MP4'
+      }
+    ],
+
+    extraPosters: [
+      'posters/16D%20-2.jpeg.PNG',
+      'posters/16D%20-3.jpeg.PNG'
+    ],
+
+    storyboards: [
+      'storyboards/16d-storyboard-page.PNG'
+    ],
+
+    bts: [
+      'bts/16d-bts-collage.jpg.jpg',
+      'bts/16d-bts-02.jpg.jpg'
+    ],
+
+    screenplay: 'screenplays/16D%20-%20SCRIPT.pdf',
+    screenplayLabel: 'READ THE SCREENPLAY'
   },
+
 
   'amara': {
     number: '02 / 04',
     category: 'ONE MINUTE FILM · 2025',
     title: 'AMARA',
     poster: 'posters/AMARA.jpeg',
-    description: 'A visually poetic reflection on mortality and legacy — the impermanence of life and the immortality of ideas.',
-    meta: '1 MIN · DRAMA / PHILOSOPHICAL',
-    video: 'https://www.youtube.com/embed/SX3QXQLb3rk',
-    videoType: 'youtube',
-    aspectRatio: '16 / 9'
+    description:
+      'A poetic reflection on mortality, legacy and the impermanence of life. Rooted in Telangana’s traditional and folk culture, AMARA explores how ideas and creations can outlive the human body.',
+    meta: '1 MIN · POETIC / PHILOSOPHICAL',
+
+    videos: [
+      {
+        title: 'THE FILM · FULL VERSION',
+        type: 'youtube',
+        src: 'https://www.youtube.com/embed/SX3QXQLb3rk'
+      }
+    ],
+
+    extraPosters: [],
+    storyboards: [
+      'storyboards/amara-storyboard-01.PNG',
+      'storyboards/amara-storyboard-02.PNG'
+    ],
+
+    bts: [],
+
+    screenplay: 'screenplays/AMARA%20.pdf',
+    screenplayLabel: 'READ THE SCREENPLAY'
   },
+
 
   'goti': {
     number: '03 / 04',
     category: 'SHORT FILM · 2025',
     title: 'GOTI',
     poster: 'posters/GOTI.webp',
-    description: 'An ancient house with 108 sacred pillars holds fragments of a cosmic darkness. Centuries later, its seal begins to weaken.',
+    description:
+      'An ancient house with 108 sacred pillars holds fragments of a cosmic darkness. Centuries later, its seal begins to weaken.',
     meta: '14 MIN · PHILOSOPHICAL THRILLER',
-    video: 'https://www.youtube.com/embed/02mrS2ZOCfk',
-    videoType: 'youtube',
-    aspectRatio: '4 / 3'
+
+    videos: [
+      {
+        title: 'THE FILM · FULL VERSION',
+        type: 'youtube',
+        src: 'https://www.youtube.com/embed/02mrS2ZOCfk'
+      }
+    ],
+
+    extraPosters: [
+      'posters/goti-2.jpeg.PNG'
+    ],
+
+    storyboards: [
+      'storyboards/goti-storyboard-01.PNG',
+      'storyboards/goti-storyboard-02.PNG'
+    ],
+
+    bts: [
+      'bts/goti-bts-collage.jpg%20.jpg',
+      'bts/goti-bts-02.jpg.jpg',
+      'bts/goti-bts-03.jpg.jpg'
+    ],
+
+    screenplay: 'screenplays/GOTI%20.pdf',
+    screenplayLabel: 'READ THE SCREENPLAY'
   },
+
 
   'animals': {
     number: '04 / 04',
     category: 'UPCOMING PROJECT',
     title: 'ANIMALS',
     poster: 'posters/ANIMALS.jpeg',
-    description: 'On a blizzardy night, Christy, a traveling salesman, picks up Lancy, a stranded hitchhiker. Their journey unfolds into a disturbing revelation: they are a married couple bound by violence, obsession and a shared darkness.',
+    description:
+      'On a blizzardy night, Christy, a traveling salesman, picks up Lancy, a stranded hitchhiker. Their journey unfolds into a disturbing revelation: they are a married couple bound by violence, obsession and a shared darkness.',
     meta: 'SCRIPT & STORYBOARD COMPLETED · SEEKING PRODUCTION SUPPORT',
-    video: null,
-    videoType: null,
-    aspectRatio: null
+
+    videos: [],
+    extraPosters: [],
+
+    storyboards: [
+      'storyboards/animals-storyboard-01.jpg',
+      'storyboards/animals-storyboard-02.jpg'
+    ],
+
+    bts: [],
+
+    screenplay: 'screenplays/ANIMALS%20TITLE%20PAGE.pdf',
+    screenplayLabel: 'OPEN PROJECT TITLE PAGE'
   }
 };
 
-// HALL OF FRAMES
+
+// ==========================================
+// FILM DETAIL ELEMENTS
+// ==========================================
+
 const posters = document.querySelectorAll('.poster');
-const detail = document.querySelector('.film-detail');
+const detail = document.getElementById('film-detail');
 
 const detailBack = document.querySelector('.detail-back');
 const detailClose = document.querySelector('.detail-close');
 
 const videoSection = document.getElementById('detail-video-section');
-const videoContainer = document.getElementById('detail-video');
+const videoList = document.getElementById('detail-video-list');
 
-// RESET POSTERS
+const extraPosterSection = document.getElementById('detail-extra-posters');
+const extraPosterGallery = document.getElementById('extra-poster-gallery');
+
+const storyboardSection = document.getElementById('detail-storyboard');
+const storyboardGallery = document.getElementById('storyboard-gallery');
+
+const btsSection = document.getElementById('detail-bts');
+const btsGallery = document.getElementById('bts-gallery');
+
+const screenplaySection = document.getElementById('detail-screenplay');
+const screenplayLink = document.getElementById('screenplay-link');
+
+
+// ==========================================
+// RESET POSTER WALL
+// ==========================================
+
 function resetPosters() {
   posters.forEach(poster => {
     poster.classList.remove('is-expanded');
@@ -97,18 +218,101 @@ function resetPosters() {
   });
 }
 
-// CLEAR VIDEO
-function clearVideo() {
-  if (videoContainer) {
-    videoContainer.innerHTML = '';
-    videoContainer.style.aspectRatio = '16 / 9';
-    videoContainer.style.minHeight = '0';
-  }
+
+// ==========================================
+// CLEAR MEDIA
+// ==========================================
+
+function clearMedia() {
+  if (videoList) videoList.innerHTML = '';
+  if (extraPosterGallery) extraPosterGallery.innerHTML = '';
+  if (storyboardGallery) storyboardGallery.innerHTML = '';
+  if (btsGallery) btsGallery.innerHTML = '';
 }
 
-// OPEN FILM
+
+// ==========================================
+// VIDEO PLAYER CREATION
+// ==========================================
+
+function createVideoItem(video, filmTitle) {
+  const item = document.createElement('div');
+  item.className = 'video-item';
+
+  const heading = document.createElement('p');
+  heading.className = 'video-item-title';
+  heading.textContent = video.title;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'detail-video-wrap';
+
+  if (video.type === 'youtube') {
+    const iframe = document.createElement('iframe');
+
+    iframe.src = video.src;
+    iframe.title = filmTitle + ' — ' + video.title;
+    iframe.loading = 'lazy';
+
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+
+    iframe.allowFullscreen = true;
+
+    wrap.appendChild(iframe);
+  }
+
+  if (video.type === 'mp4') {
+    const player = document.createElement('video');
+
+    player.className = 'detail-video';
+    player.src = video.src;
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+
+    player.setAttribute('aria-label', filmTitle + ' storyboard video');
+
+    wrap.appendChild(player);
+  }
+
+  item.appendChild(heading);
+  item.appendChild(wrap);
+
+  return item;
+}
+
+
+// ==========================================
+// IMAGE GALLERY CREATION
+// ==========================================
+
+function createImageGallery(container, images, title, className) {
+  if (!container || !images || images.length === 0) {
+    return false;
+  }
+
+  images.forEach((src, index) => {
+    const image = document.createElement('img');
+
+    image.src = src;
+    image.alt = title + ' — ' + className + ' ' + (index + 1);
+    image.loading = 'lazy';
+
+    container.appendChild(image);
+  });
+
+  return true;
+}
+
+
+// ==========================================
+// OPEN FILM DETAIL
+// ==========================================
+
 function openFilm(film) {
   if (!detail || !film) return;
+
+  clearMedia();
 
   const image = detail.querySelector('.detail-poster');
   const number = detail.querySelector('.detail-number');
@@ -117,6 +321,7 @@ function openFilm(film) {
   const description = detail.querySelector('.detail-description');
   const meta = detail.querySelector('.detail-meta');
 
+  // FILM INFORMATION
   if (image) {
     image.src = film.poster;
     image.alt = film.title + ' original film poster';
@@ -128,46 +333,111 @@ function openFilm(film) {
   if (description) description.textContent = film.description;
   if (meta) meta.textContent = film.meta;
 
-  // VIDEO PLAYER
-  clearVideo();
 
-  if (film.video && videoContainer && videoSection) {
-    videoContainer.style.aspectRatio = film.aspectRatio || '16 / 9';
-    videoContainer.style.minHeight = '0';
+  // VIDEOS
+  if (videoList && videoSection && film.videos.length > 0) {
+    film.videos.forEach(video => {
+      videoList.appendChild(createVideoItem(video, film.title));
+    });
 
-    const iframe = document.createElement('iframe');
-
-    iframe.src = film.video;
-    iframe.title = film.title + ' film player';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    iframe.loading = 'lazy';
-
-    videoContainer.appendChild(iframe);
-    videoSection.style.display = 'block';
+    videoSection.style.display = '';
   } else if (videoSection) {
     videoSection.style.display = 'none';
   }
 
+
+  // ADDITIONAL POSTERS
+  const hasExtraPosters = createImageGallery(
+    extraPosterGallery,
+    film.extraPosters,
+    film.title,
+    'alternate poster'
+  );
+
+  if (extraPosterSection) {
+    extraPosterSection.style.display = hasExtraPosters ? '' : 'none';
+  }
+
+
+  // STORYBOARD
+  const hasStoryboards = createImageGallery(
+    storyboardGallery,
+    film.storyboards,
+    film.title,
+    'storyboard'
+  );
+
+  if (storyboardSection) {
+    storyboardSection.style.display = hasStoryboards ? '' : 'none';
+  }
+
+
+  // BEHIND THE SCENES
+  const hasBTS = createImageGallery(
+    btsGallery,
+    film.bts,
+    film.title,
+    'behind the scenes'
+  );
+
+  if (btsSection) {
+    btsSection.style.display = hasBTS ? '' : 'none';
+  }
+
+
+  // SCREENPLAY / PROJECT TITLE PAGE
+  if (screenplaySection && screenplayLink && film.screenplay) {
+    screenplayLink.href = film.screenplay;
+
+    const label = screenplayLink.querySelector('span:first-child');
+
+    if (label) {
+      label.textContent = film.screenplayLabel;
+    }
+
+    screenplaySection.style.display = '';
+  } else if (screenplaySection) {
+    screenplaySection.style.display = 'none';
+  }
+
+
   // OPEN DETAIL SCREEN
   detail.classList.add('is-open');
   detail.setAttribute('aria-hidden', 'false');
+
   document.body.classList.add('detail-open');
+
+  detail.scrollTop = 0;
+
+  const detailInner = detail.querySelector('.detail-inner');
+
+  if (detailInner) {
+    detailInner.scrollTop = 0;
+  }
 }
 
-// CLOSE FILM
+
+// ==========================================
+// CLOSE FILM DETAIL
+// ==========================================
+
 function closeFilm() {
   if (!detail) return;
 
   detail.classList.remove('is-open');
   detail.setAttribute('aria-hidden', 'true');
+
   document.body.classList.remove('detail-open');
 
-  clearVideo();
+  clearMedia();
   resetPosters();
 }
 
-// POSTER INTERACTION
+
+// ==========================================
+// POSTER WALL — TWO TAP EXPERIENCE
+// ==========================================
+
 posters.forEach(poster => {
   poster.setAttribute('aria-pressed', 'false');
 
@@ -193,12 +463,13 @@ posters.forEach(poster => {
       return;
     }
 
-    // SECOND TAP: OPEN FILM
+    // SECOND TAP: ENTER FILM
     openFilm(film);
   });
 });
 
-// BACK BUTTON
+
+// BACK AND CLOSE BUTTONS
 if (detailBack) {
   detailBack.addEventListener('click', closeFilm);
 }
@@ -207,25 +478,43 @@ if (detailClose) {
   detailClose.addEventListener('click', closeFilm);
 }
 
+
 // ESCAPE KEY
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && detail?.classList.contains('is-open')) {
+  if (
+    event.key === 'Escape' &&
+    detail &&
+    detail.classList.contains('is-open')
+  ) {
     closeFilm();
   }
 });
+
+
+// ==========================================
 // CONTACT FORM — FORMSPREE
+// ==========================================
+
 const inquiryForm = document.getElementById('inquiry-form');
 const formStatus = document.getElementById('form-status');
 
 if (inquiryForm && formStatus) {
-  inquiryForm.addEventListener('submit', async (event) => {
+  inquiryForm.addEventListener('submit', async event => {
     event.preventDefault();
 
     const submitButton = inquiryForm.querySelector('.submit-inquiry');
-    const submitText = submitButton.querySelector('span');
+    const submitText = submitButton?.querySelector('span:first-child');
 
-    submitButton.disabled = true;
-    submitText.textContent = 'SENDING...';
+    // PREVENT EMPTY OR DUPLICATE SUBMISSIONS
+    if (!inquiryForm.reportValidity()) return;
+
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+
+    if (submitText) {
+      submitText.textContent = 'SENDING...';
+    }
 
     formStatus.textContent = '';
     formStatus.classList.remove('error');
@@ -235,27 +524,33 @@ if (inquiryForm && formStatus) {
         method: 'POST',
         body: new FormData(inquiryForm),
         headers: {
-          'Accept': 'application/json'
+          Accept: 'application/json'
         }
       });
 
-      if (response.ok) {
-        inquiryForm.reset();
-        formStatus.textContent =
-          'Inquiry received. Thank you for reaching out.';
-
-      } else {
+      if (!response.ok) {
         throw new Error('Submission failed');
       }
+
+      inquiryForm.reset();
+
+      formStatus.textContent =
+        'Inquiry received. Thank you for reaching out.';
 
     } catch (error) {
       formStatus.textContent =
         'Something went wrong. Please try again or email me directly.';
+
       formStatus.classList.add('error');
 
     } finally {
-      submitButton.disabled = false;
-      submitText.textContent = 'SEND YOUR INQUIRY';
+      if (submitButton) {
+        submitButton.disabled = false;
+      }
+
+      if (submitText) {
+        submitText.textContent = 'SEND YOUR INQUIRY';
+      }
     }
   });
 }
