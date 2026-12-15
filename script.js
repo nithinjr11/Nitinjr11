@@ -464,7 +464,7 @@ posters.forEach(poster => {
     }
 
     // SECOND TAP: ENTER FILM
-    openFilm(film);
+    openFilm(film, poster);
   });
 });
 
@@ -644,3 +644,97 @@ if (inquiryForm && formStatus) {
     wall.style.setProperty("--room-tilt-y", "0deg");
   });
 })();
+  /* ==========================================
+   CINEMATIC POSTER-TO-SCREEN TRANSITION
+========================================== */
+
+function animatePosterToScreen(poster, onComplete) {
+  const originalImage = poster.querySelector('img');
+
+  if (!originalImage || !originalImage.complete) {
+    onComplete();
+    return;
+  }
+
+  const start = originalImage.getBoundingClientRect();
+
+  const width = originalImage.naturalWidth || start.width;
+  const height = originalImage.naturalHeight || start.height;
+
+  const scale = Math.min(
+    (window.innerWidth - 32) / width,
+    (window.innerHeight - 48) / height
+  );
+
+  const targetWidth = width * scale;
+  const targetHeight = height * scale;
+
+  const targetLeft = (window.innerWidth - targetWidth) / 2;
+  const targetTop = (window.innerHeight - targetHeight) / 2;
+
+  const layer = document.createElement('div');
+  layer.className = 'poster-transition-layer';
+
+  const image = document.createElement('img');
+  image.src = originalImage.src;
+  image.alt = originalImage.alt;
+
+  layer.appendChild(image);
+  document.body.appendChild(layer);
+
+  image.style.left = start.left + 'px';
+  image.style.top = start.top + 'px';
+  image.style.width = start.width + 'px';
+  image.style.height = start.height + 'px';
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (reducedMotion || !image.animate) {
+    onComplete();
+    layer.remove();
+    return;
+  }
+
+  const zoom = image.animate([
+    {
+      left: start.left + 'px',
+      top: start.top + 'px',
+      width: start.width + 'px',
+      height: start.height + 'px'
+    },
+    {
+      left: targetLeft + 'px',
+      top: targetTop + 'px',
+      width: targetWidth + 'px',
+      height: targetHeight + 'px'
+    }
+  ], {
+    duration: 950,
+    easing: 'cubic-bezier(.16,1,.3,1)',
+    fill: 'forwards'
+  });
+
+  layer.animate([
+    { opacity: 0 },
+    { opacity: 1 }
+  ], {
+    duration: 650,
+    easing: 'ease-out',
+    fill: 'forwards'
+  });
+
+  zoom.onfinish = () => {
+    onComplete();
+
+    layer.animate([
+      { opacity: 1 },
+      { opacity: 0 }
+    ], {
+      duration: 550,
+      easing: 'ease-in-out',
+      fill: 'forwards'
+    }).onfinish = () => layer.remove();
+  };
+}
