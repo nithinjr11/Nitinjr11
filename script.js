@@ -818,3 +818,90 @@ function animatePosterToScreen(poster, onComplete) {
     }).onfinish = () => layer.remove();
   };
 }
+
+function animatePosterToScreen(poster, onComplete) {
+  const originalImage = poster.querySelector('img');
+
+  if (!originalImage) {
+    onComplete();
+    return;
+  }
+
+  const start = originalImage.getBoundingClientRect();
+  const ratio =
+    (originalImage.naturalWidth || start.width) /
+    (originalImage.naturalHeight || start.height);
+
+  const maxWidth = window.innerWidth - 24;
+  const maxHeight = window.innerHeight - 32;
+
+  let finalWidth = maxWidth;
+  let finalHeight = finalWidth / ratio;
+
+  if (finalHeight > maxHeight) {
+    finalHeight = maxHeight;
+    finalWidth = finalHeight * ratio;
+  }
+
+  const finalLeft = (window.innerWidth - finalWidth) / 2;
+  const finalTop = (window.innerHeight - finalHeight) / 2;
+
+  const layer = document.createElement('div');
+  layer.className = 'poster-transition-layer';
+
+  const image = document.createElement('img');
+  image.src = originalImage.currentSrc || originalImage.src;
+  image.alt = originalImage.alt;
+
+  layer.appendChild(image);
+  document.body.appendChild(layer);
+
+  Object.assign(image.style, {
+    position: 'fixed',
+    left: start.left + 'px',
+    top: start.top + 'px',
+    width: start.width + 'px',
+    height: start.height + 'px',
+    maxWidth: 'none',
+    objectFit: 'contain',
+    transition: 'none'
+  });
+
+  image.getBoundingClientRect();
+
+  requestAnimationFrame(() => {
+    image.style.transition =
+      'left 1.15s cubic-bezier(.16,1,.3,1), ' +
+      'top 1.15s cubic-bezier(.16,1,.3,1), ' +
+      'width 1.15s cubic-bezier(.16,1,.3,1), ' +
+      'height 1.15s cubic-bezier(.16,1,.3,1)';
+
+    requestAnimationFrame(() => {
+      layer.classList.add('is-visible');
+      image.style.left = finalLeft + 'px';
+      image.style.top = finalTop + 'px';
+      image.style.width = finalWidth + 'px';
+      image.style.height = finalHeight + 'px';
+    });
+  });
+
+  let completed = false;
+
+  function finish() {
+    if (completed) return;
+    completed = true;
+
+    onComplete();
+    layer.classList.remove('is-visible');
+
+    setTimeout(() => layer.remove(), 450);
+  }
+
+  image.addEventListener('transitionend', event => {
+    if (event.propertyName === 'height') finish();
+  });
+
+  setTimeout(finish, 1500);
+}
+
+
