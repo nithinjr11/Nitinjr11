@@ -436,14 +436,17 @@ function closeFilm() {
 /* ==========================================
    POSTER WALL — RELIABLE OPENING
 ========================================== */
-// BACK TO HALL OF FRAMES BUTTONS
-if (detailBack) {
-  detailBack.addEventListener('click', closeFilm);
-}
+// RELIABLE BACK BUTTONS
+document.addEventListener('click', function(event) {
+  const backButton = event.target.closest('.detail-back, .detail-close');
 
-if (detailClose) {
-  detailClose.addEventListener('click', closeFilm);
-}
+  if (!backButton) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  closeFilm();
+}, true);
 /* ==========================================
    POSTER WALL — RELIABLE TAP OPENING
 ========================================== */
