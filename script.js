@@ -554,3 +554,46 @@ if (inquiryForm && formStatus) {
     }
   });
 }
+
+/* =========================================
+   HALL OF FRAMES — 3D POINTER MOVEMENT
+========================================= */
+
+(() => {
+  const posters = document.querySelectorAll(".poster");
+
+  if (!posters.length) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const finePointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (reducedMotion || !finePointer) return;
+
+  posters.forEach((poster) => {
+    poster.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      if (poster.classList.contains("is-expanded")) return;
+
+      const rect = poster.getBoundingClientRect();
+
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * 9;
+      const rotateX = (0.5 - y) * 9;
+
+      poster.style.setProperty("--tilt-x", `${rotateX}deg`);
+      poster.style.setProperty("--tilt-y", `${rotateY}deg`);
+    });
+
+    poster.addEventListener("pointerleave", () => {
+      poster.style.setProperty("--tilt-x", "0deg");
+      poster.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+})();
