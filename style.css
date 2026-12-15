@@ -2456,4 +2456,149 @@ a:focus-visible {
   }
 }
 
+/* =========================================
+   HALL OF FRAMES — CINEMATIC 3D UPGRADE
+========================================= */
+
+.poster-wall {
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.poster {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform:
+    perspective(1200px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
+  will-change: transform;
+  transition:
+    transform 450ms cubic-bezier(.2,.7,.2,1),
+    box-shadow 450ms ease;
+  box-shadow:
+    0 22px 45px rgba(0,0,0,.55),
+    0 0 0 1px rgba(198,166,107,.16);
+}
+
+/* Physical frame edge */
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid rgba(226,196,139,.45);
+  box-shadow:
+    inset 0 0 25px rgba(0,0,0,.35),
+    inset 0 0 2px rgba(255,235,190,.5);
+  transform: translateZ(8px);
+}
+
+/* Cinematic reflection */
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255,255,255,.13),
+    transparent 24%,
+    transparent 72%,
+    rgba(198,166,107,.10)
+  );
+  opacity: .45;
+  transition: opacity .4s ease;
+  transform: translateZ(10px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .poster:hover:not(.is-expanded) {
+    transform:
+      perspective(1200px)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y))
+      translateY(-9px)
+      translateZ(18px);
+    box-shadow:
+      0 35px 65px rgba(0,0,0,.7),
+      0 0 28px rgba(198,166,107,.16);
+  }
+
+  .poster:hover::after {
+    opacity: .85;
+  }
+}
+
+/* Keep the expanded poster visually prominent */
+.poster.is-expanded {
+  z-index: 10;
+  transform: translateZ(35px) scale(1.035);
+  box-shadow:
+    0 35px 80px rgba(0,0,0,.8),
+    0 0 35px rgba(198,166,107,.2);
+}
+
+/* Exhibition atmosphere */
+.poster-wall {
+  isolation: isolate;
+}
+
+.poster-wall::before {
+  content: "";
+  position: absolute;
+  inset: -35px -20px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(198,166,107,.09),
+      transparent 65%
+    );
+}
+
+/* Mobile: keep the effect subtle and stable */
+@media (max-width: 700px) {
+  .poster-wall {
+    perspective: 1100px;
+    perspective-origin: center;
+  }
+
+  .poster {
+    transform:
+      perspective(1100px)
+      rotateX(1deg)
+      rotateY(-1deg);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+
+  .poster:nth-child(even) {
+    transform:
+      perspective(1100px)
+      rotateX(1deg)
+      rotateY(1deg);
+  }
+
+  .poster.is-expanded {
+    transform: translateZ(20px) scale(1.025);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .poster,
+  .poster::after {
+    transition: none !important;
+  }
+}
+
 
