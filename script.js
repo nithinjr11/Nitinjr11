@@ -437,19 +437,26 @@ function closeFilm() {
    POSTER WALL — RELIABLE OPENING
 ========================================== */
 
-posters.forEach(poster => {
-  poster.setAttribute('aria-pressed', 'false');
+/* ==========================================
+   POSTER WALL — RELIABLE TAP OPENING
+========================================== */
 
-  poster.addEventListener('click', () => {
-    const filmId = poster.dataset.film;
-    const film = films[filmId];
+document.addEventListener('click', function(event) {
+  const poster = event.target.closest('.poster');
 
-    if (!film) return;
+  if (!poster) return;
 
-    resetPosters();
-    openFilm(film);
-  });
-});
+  event.preventDefault();
+  event.stopPropagation();
+
+  const filmId = poster.getAttribute('data-film');
+  const film = films[filmId];
+
+  if (!film || !detail) return;
+
+  resetPosters();
+  openFilm(film);
+}, true);
 
 // ESCAPE KEY
 document.addEventListener('keydown', event => {
