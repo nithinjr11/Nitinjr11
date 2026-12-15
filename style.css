@@ -3169,6 +3169,59 @@ a:focus-visible {
   .film-detail.is-open .detail-copy {
     animation: none !important;
   }
+   /* ==========================================
+   CINEMATIC POSTER EXPANSION
+========================================== */
+
+.poster-transition-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050505;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.poster-transition-layer img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  background: #050505;
+  border: 1px solid rgba(198,166,107,.5);
+  box-shadow: 0 0 70px rgba(198,166,107,.16);
+}
+
+/* Reveal the film page behind the poster */
+
+.film-detail.is-open {
+  animation: filmPageReveal .8s ease both;
+}
+
+.film-detail.is-open .detail-inner {
+  animation: filmContentReveal .9s .12s ease both;
+}
+
+@keyframes filmPageReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes filmContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 }
 
 
