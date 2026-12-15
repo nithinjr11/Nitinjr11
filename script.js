@@ -181,7 +181,7 @@ const films = {
 
 const posters = document.querySelectorAll('.poster');
 const detail = document.getElementById('film-detail');
-
+let savedGalleryScrollY = 0;
 const detailBack = document.querySelector('.detail-back');
 const detailClose = document.querySelector('.detail-close');
 
@@ -311,7 +311,7 @@ function createImageGallery(container, images, title, className) {
 
 function openFilm(film, sourcePoster = null) {
   if (!detail || !film) return;
-
+savedGalleryScrollY = window.scrollY;
   clearMedia();
 
   const image = detail.querySelector('.detail-poster');
@@ -435,15 +435,12 @@ function closeFilm() {
   clearMedia();
   resetPosters();
 
-  const hallOfFrames = document.getElementById('frames');
+  requestAnimationFrame(() => {
+  window.scrollTo(0, savedGalleryScrollY);
+});
+}
 
-if (hallOfFrames) {
-  hallOfFrames.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-}
-}
+
 /* ==========================================
    POSTER WALL — RELIABLE OPENING
 ========================================== */
