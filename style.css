@@ -3066,4 +3066,109 @@ a:focus-visible {
   }
 }
 
+/* ==========================================
+   STAGE 6 — ENTER THE FRAME
+========================================== */
+
+.film-detail {
+  transform-origin: center center;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(198,166,107,.14),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 80% 80%,
+      rgba(95,65,35,.12),
+      transparent 45%
+    ),
+    #070707;
+}
+
+/* Cinematic entrance */
+.film-detail.is-open {
+  animation: cinematicEnter 850ms cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes cinematicEnter {
+  0% {
+    opacity: 0;
+    transform: scale(1.055);
+    filter: brightness(.45);
+  }
+
+  55% {
+    opacity: 1;
+    filter: brightness(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Film content reveals itself */
+.film-detail.is-open .detail-inner {
+  animation: detailContentReveal 900ms 120ms ease both;
+}
+
+@keyframes detailContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The project poster enters with depth */
+.film-detail.is-open .detail-poster-wrap {
+  animation: posterReveal 950ms 180ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes posterReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-22px) rotateY(9deg) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0) scale(1);
+  }
+}
+
+/* Film title and description */
+.film-detail.is-open .detail-copy {
+  animation: copyReveal 800ms 300ms ease both;
+}
+
+@keyframes copyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .film-detail.is-open,
+  .film-detail.is-open .detail-inner,
+  .film-detail.is-open .detail-poster-wrap,
+  .film-detail.is-open .detail-copy {
+    animation: none !important;
+  }
+}
+
 
