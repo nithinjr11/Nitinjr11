@@ -309,7 +309,7 @@ function createImageGallery(container, images, title, className) {
 // OPEN FILM DETAIL
 // ==========================================
 
-function openFilm(film) {
+function openFilm(film, sourcePoster = null) {
   if (!detail || !film) return;
 
   clearMedia();
@@ -400,23 +400,23 @@ function openFilm(film) {
     screenplaySection.style.display = 'none';
   }
 
+  // CINEMATIC POSTER TRANSITION
+  const revealDetail = () => {
+    detail.classList.add('is-open');
+    detail.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('detail-open');
+    detail.scrollTop = 0;
 
-  // OPEN DETAIL SCREEN
-  detail.classList.add('is-open');
-  detail.setAttribute('aria-hidden', 'false');
+    const detailInner = detail.querySelector('.detail-inner');
+    if (detailInner) detailInner.scrollTop = 0;
+  };
 
-  document.body.classList.add('detail-open');
-
-  detail.scrollTop = 0;
-
-  const detailInner = detail.querySelector('.detail-inner');
-
-  if (detailInner) {
-    detailInner.scrollTop = 0;
+  if (sourcePoster) {
+    animatePosterToScreen(sourcePoster, revealDetail);
+  } else {
+    revealDetail();
   }
-}
-
-
+ 
 // ==========================================
 // CLOSE FILM DETAIL
 // ==========================================
