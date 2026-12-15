@@ -435,9 +435,12 @@ function closeFilm() {
   clearMedia();
   resetPosters();
 
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
+  const hallOfFrames = document.getElementById('frames');
+
+if (hallOfFrames) {
+  hallOfFrames.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
   });
 }
 /* ==========================================
