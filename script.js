@@ -406,6 +406,9 @@ savedGalleryScrollY = window.scrollY;
   detail.classList.add('is-open');
     detail.setAttribute('aria-hidden', 'false');
     document.body.classList.add('detail-open');
+document.body.style.position = 'fixed';
+document.body.style.top = `-${savedGalleryScrollY}px`;
+document.body.style.width = '100%';
     detail.scrollTop = 0;
 
     const detailInner = detail.querySelector('.detail-inner');
@@ -421,25 +424,31 @@ savedGalleryScrollY = window.scrollY;
 // ==========================================
 // CLOSE FILM DETAIL
 // ==========================================
+
 function closeFilm() {
   if (!detail) return;
 
   detail.classList.remove('is-open');
   detail.setAttribute('aria-hidden', 'true');
 
-  // Let CSS control visibility
   detail.style.removeProperty('display');
 
   document.body.classList.remove('detail-open');
+  document.body.style.removeProperty('position');
+  document.body.style.removeProperty('top');
+  document.body.style.removeProperty('width');
 
   clearMedia();
   resetPosters();
 
-  requestAnimationFrame(() => {
-  window.scrollTo(0, savedGalleryScrollY);
-});
-}
+  document.documentElement.style.scrollBehavior = 'auto';
 
+  window.scrollTo(0, savedGalleryScrollY);
+
+  requestAnimationFrame(() => {
+    document.documentElement.style.removeProperty('scroll-behavior');
+  });
+}
 
 /* ==========================================
    POSTER WALL — RELIABLE OPENING
