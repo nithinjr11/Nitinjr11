@@ -433,10 +433,9 @@ function closeFilm() {
   resetPosters();
 }
 
-
-// ==========================================
-// POSTER WALL — TWO TAP EXPERIENCE
-// ==========================================
+/* ==========================================
+   POSTER WALL — RELIABLE OPENING
+========================================== */
 
 posters.forEach(poster => {
   poster.setAttribute('aria-pressed', 'false');
@@ -447,37 +446,10 @@ posters.forEach(poster => {
 
     if (!film) return;
 
-    // FIRST TAP: EXPAND POSTER
-    if (!poster.classList.contains('is-expanded')) {
-      resetPosters();
-
-      poster.classList.add('is-expanded');
-      poster.setAttribute('aria-pressed', 'true');
-
-      const action = poster.querySelector('.poster-action');
-
-      if (action) {
-        action.textContent = 'TAP AGAIN TO ENTER ↗';
-      }
-
-      return;
-    }
-
-    // SECOND TAP: ENTER FILM
-    openFilm(film, poster);
+    resetPosters();
+    openFilm(film);
   });
 });
-
-
-// BACK AND CLOSE BUTTONS
-if (detailBack) {
-  detailBack.addEventListener('click', closeFilm);
-}
-
-if (detailClose) {
-  detailClose.addEventListener('click', closeFilm);
-}
-
 
 // ESCAPE KEY
 document.addEventListener('keydown', event => {
