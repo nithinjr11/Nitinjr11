@@ -402,7 +402,8 @@ function openFilm(film, sourcePoster = null) {
 
   // CINEMATIC POSTER TRANSITION
   const revealDetail = () => {
-    detail.classList.add('is-open');
+  detail.style.removeProperty('display');
+  detail.classList.add('is-open');
     detail.setAttribute('aria-hidden', 'false');
     document.body.classList.add('detail-open');
     detail.scrollTop = 0;
@@ -421,23 +422,18 @@ function openFilm(film, sourcePoster = null) {
 // CLOSE FILM DETAIL
 // ==========================================
 function closeFilm() {
-  const detail = document.querySelector('.film-detail');
-
   if (!detail) return;
 
   detail.classList.remove('is-open');
   detail.setAttribute('aria-hidden', 'true');
-  detail.style.display = 'none';
+
+  // Let CSS control visibility
+  detail.style.removeProperty('display');
 
   document.body.classList.remove('detail-open');
 
-  if (typeof clearMedia === 'function') {
-    clearMedia();
-  }
-
-  if (typeof resetPosters === 'function') {
-    resetPosters();
-  }
+  clearMedia();
+  resetPosters();
 
   window.scrollTo({
     top: 0,
