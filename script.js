@@ -420,19 +420,30 @@ function openFilm(film, sourcePoster = null) {
 // ==========================================
 // CLOSE FILM DETAIL
 // ==========================================
-
 function closeFilm() {
+  const detail = document.querySelector('.film-detail');
+
   if (!detail) return;
 
   detail.classList.remove('is-open');
   detail.setAttribute('aria-hidden', 'true');
+  detail.style.display = 'none';
 
   document.body.classList.remove('detail-open');
 
-  clearMedia();
-  resetPosters();
-}
+  if (typeof clearMedia === 'function') {
+    clearMedia();
+  }
 
+  if (typeof resetPosters === 'function') {
+    resetPosters();
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
 /* ==========================================
    POSTER WALL — RELIABLE OPENING
 ========================================== */
