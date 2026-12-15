@@ -597,3 +597,50 @@ if (inquiryForm && formStatus) {
     });
   });
 })();
+
+/* ==========================================
+   STAGE 5 — INTERACTIVE 3D EXHIBITION WALL
+========================================== */
+
+(() => {
+  const wall = document.querySelector(".poster-wall");
+
+  if (!wall) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const desktopPointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (reducedMotion || !desktopPointer) return;
+
+  wall.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const rect = wall.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+
+    const rotateY = (x - 0.5) * 2.5;
+    const rotateX = (0.5 - y) * 1.8;
+
+    wall.style.setProperty(
+      "--room-tilt-x",
+      `${rotateX}deg`
+    );
+
+    wall.style.setProperty(
+      "--room-tilt-y",
+      `${rotateY}deg`
+    );
+  });
+
+  wall.addEventListener("pointerleave", () => {
+    wall.style.setProperty("--room-tilt-x", "0deg");
+    wall.style.setProperty("--room-tilt-y", "0deg");
+  });
+})();
