@@ -2008,3 +2008,344 @@ a:focus-visible {
   }
 }
 
+/* =========================================
+   THE MAN BEHIND THE FRAME
+   CINEMATIC PORTRAIT GALLERY
+========================================= */
+
+.portrait-gallery {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.35fr .82fr .82fr;
+  grid-template-rows: repeat(2, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 65px;
+  padding: 35px 0;
+  perspective: 1400px;
+}
+
+/* Atmospheric cinema background */
+
+.portrait-cinema-bg {
+  position: absolute;
+  inset: -35px -8%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 45%, rgba(170,112,49,.13), transparent 42%),
+    radial-gradient(ellipse at 85% 20%, rgba(198,166,107,.09), transparent 35%),
+    linear-gradient(115deg, transparent 20%, rgba(255,220,165,.035) 48%, transparent 70%);
+}
+
+/* Floating film reels */
+
+.cinema-reel {
+  position: absolute;
+  display: block;
+  width: 190px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 13px solid rgba(198,166,107,.13);
+  background:
+    radial-gradient(circle, transparent 0 17%, rgba(198,166,107,.12) 18% 21%, transparent 22%),
+    radial-gradient(circle at 50% 12%, rgba(198,166,107,.2) 0 9%, transparent 10%),
+    radial-gradient(circle at 88% 50%, rgba(198,166,107,.2) 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 88%, rgba(198,166,107,.2) 0 9%, transparent 10%),
+    radial-gradient(circle at 12% 50%, rgba(198,166,107,.2) 0 9%, transparent 10%),
+    rgba(12,11,10,.35);
+  box-shadow: 0 0 45px rgba(0,0,0,.4), inset 0 0 25px rgba(198,166,107,.08);
+  opacity: .55;
+  animation: reelFloat 12s ease-in-out infinite alternate;
+}
+
+.reel-one {
+  top: 4%;
+  right: 5%;
+  transform: rotate(-18deg);
+}
+
+.reel-two {
+  width: 125px;
+  bottom: 4%;
+  left: 2%;
+  opacity: .35;
+  animation-delay: -5s;
+}
+
+@keyframes reelFloat {
+  from { translate: 0 0; rotate: -8deg; }
+  to { translate: 0 -16px; rotate: 8deg; }
+}
+
+/* Subtle clapperboard silhouette */
+
+.cinema-clapper {
+  position: absolute;
+  width: 150px;
+  height: 95px;
+  right: 2%;
+  bottom: 8%;
+  opacity: .13;
+  transform: rotate(-13deg);
+  border: 2px solid var(--gold);
+  background: linear-gradient(145deg, #17130f, #050505);
+  box-shadow: 0 15px 35px #000;
+}
+
+.cinema-clapper::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 19px;
+  left: -2px;
+  top: -23px;
+  border: 2px solid var(--gold);
+  background: repeating-linear-gradient(
+    125deg,
+    #b99a64 0 13px,
+    #17130f 13px 26px
+  );
+  transform: skewX(-18deg);
+}
+
+/* Film strip in the atmosphere */
+
+.cinema-filmstrip {
+  position: absolute;
+  width: 420px;
+  height: 48px;
+  top: 18%;
+  left: -110px;
+  opacity: .12;
+  border-top: 5px solid var(--gold);
+  border-bottom: 5px solid var(--gold);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 24px,
+    rgba(198,166,107,.7) 24px 29px,
+    transparent 29px 48px
+  );
+  transform: rotate(-23deg);
+}
+
+/* Main portrait */
+
+.portrait-main-wrap {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  min-height: 510px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #111;
+  box-shadow: 0 28px 65px rgba(0,0,0,.48);
+  transform: translateZ(25px);
+}
+
+.portrait-main-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(5,5,5,.88), transparent 52%),
+    linear-gradient(90deg, rgba(5,5,5,.18), transparent 65%);
+}
+
+.portrait-main-wrap img,
+.portrait-support img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.82) contrast(1.04);
+  transition: transform 1s cubic-bezier(.2,.7,.2,1), filter .8s;
+}
+
+.portrait-main-wrap img {
+  position: absolute;
+  inset: 0;
+  object-position: center;
+}
+
+.portrait-main-wrap:hover img {
+  transform: scale(1.035);
+  filter: saturate(1) contrast(1.05);
+}
+
+/* Handwritten signature quote */
+
+.portrait-quote {
+  position: absolute;
+  z-index: 3;
+  left: 7%;
+  right: 6%;
+  bottom: 13%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #eee3d2;
+  font-family: 'Allura', cursive;
+  font-size: clamp(22px, 2.2vw, 31px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  text-shadow: 0 3px 15px rgba(0,0,0,.8);
+}
+
+.portrait-quote em {
+  color: #d2a35f;
+  font-size: 1.25em;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.portrait-main-caption {
+  position: absolute;
+  z-index: 3;
+  left: 7%;
+  bottom: 4%;
+  color: rgba(238,227,210,.7);
+  font-family: var(--sans);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+/* Three supporting portraits */
+
+.portrait-support {
+  position: relative;
+  min-height: 230px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  transform-style: preserve-3d;
+  transition: transform .65s ease, box-shadow .65s ease;
+}
+
+.portrait-support img {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait-support-one {
+  grid-column: 2;
+  grid-row: 1;
+  transform: translateZ(12px) rotateY(-3deg);
+}
+
+.portrait-support-two {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  transform: translateZ(20px) rotateY(3deg);
+}
+
+.portrait-support-three {
+  grid-column: 2;
+  grid-row: 2;
+  transform: translateZ(8px) rotateY(2deg);
+}
+
+.portrait-support:hover {
+  z-index: 4;
+  transform: translateY(-7px) translateZ(35px) scale(1.015);
+  box-shadow: 0 28px 55px rgba(0,0,0,.55);
+}
+
+.portrait-support:hover img {
+  transform: scale(1.045);
+  filter: saturate(1);
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+
+  .portrait-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 20px 0;
+    perspective: none;
+  }
+
+  .portrait-main-wrap {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    transform: none;
+  }
+
+  .portrait-support {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    transform: none;
+  }
+
+  .portrait-support-three {
+    grid-column: 1 / -1;
+    width: 72%;
+    justify-self: center;
+    aspect-ratio: 16 / 10;
+  }
+
+  .portrait-quote {
+    left: 6%;
+    right: 5%;
+    bottom: 13%;
+    gap: 5px;
+    font-size: clamp(21px, 5.5vw, 27px);
+    line-height: 1.12;
+  }
+
+  .portrait-quote em {
+    font-size: 1.2em;
+  }
+
+  .portrait-main-caption {
+    font-size: 7px;
+    letter-spacing: 2px;
+    bottom: 4%;
+  }
+
+  .cinema-reel {
+    width: 115px;
+  }
+
+  .reel-two {
+    width: 85px;
+  }
+
+  .cinema-clapper {
+    width: 95px;
+    height: 62px;
+  }
+
+  .cinema-filmstrip {
+    width: 250px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-reel {
+    animation: none;
+  }
+
+  .portrait-main-wrap img,
+  .portrait-support,
+  .portrait-support img {
+    transition: none;
+  }
+}
+
