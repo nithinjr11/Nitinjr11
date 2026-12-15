@@ -2814,4 +2814,256 @@ a:focus-visible {
   }
 }
 
+/* ==========================================
+   STAGE 5 — THE IMMERSIVE 3D FRAME GALLERY
+========================================== */
+
+.frames {
+  position: relative;
+  isolation: isolate;
+  perspective: 1800px;
+  background:
+    radial-gradient(ellipse at 50% 38%,
+      rgba(198,166,107,.13), transparent 48%),
+    linear-gradient(180deg, #0b0b0b 0%, #050505 100%);
+}
+
+/* The exhibition wall */
+.poster-wall {
+  --room-tilt-x: 0deg;
+  --room-tilt-y: 0deg;
+
+  position: relative;
+  isolation: isolate;
+  perspective: 1800px;
+  perspective-origin: 50% 42%;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--room-tilt-x))
+    rotateY(var(--room-tilt-y));
+  transition: transform .35s ease;
+  padding: 55px 12px 85px;
+  gap: 30px;
+}
+
+/* Four overhead spotlights */
+.poster-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12.5% 0%,
+      rgba(255,215,155,.22), transparent 24%),
+    radial-gradient(ellipse at 37.5% 0%,
+      rgba(255,215,155,.19), transparent 24%),
+    radial-gradient(ellipse at 62.5% 0%,
+      rgba(255,215,155,.19), transparent 24%),
+    radial-gradient(ellipse at 87.5% 0%,
+      rgba(255,215,155,.22), transparent 24%);
+}
+
+/* Gallery floor reflection */
+.poster-wall::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: -12px;
+  height: 55px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(198,166,107,.10),
+    transparent
+  );
+  transform: rotateX(72deg) translateZ(-55px);
+  transform-origin: top center;
+}
+
+/* Individual physical frames */
+.poster {
+  --frame-yaw: 0deg;
+  --frame-depth: 35px;
+
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform:
+    translateZ(var(--frame-depth))
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(calc(var(--frame-yaw) + var(--tilt-y, 0deg)));
+  border: 2px solid rgba(198,166,107,.45);
+  border-radius: 2px;
+  background: #050505;
+  overflow: visible;
+  box-shadow:
+    0 2px 3px rgba(255,255,255,.08),
+    0 20px 35px rgba(0,0,0,.65),
+    0 45px 70px rgba(0,0,0,.48),
+    0 0 30px rgba(198,166,107,.12);
+  transition:
+    transform .55s cubic-bezier(.2,.8,.2,1),
+    box-shadow .55s ease,
+    border-color .4s ease;
+}
+
+/* Individual frame positioning */
+.poster:nth-child(1) {
+  --frame-yaw: 3deg;
+  --frame-depth: 45px;
+  margin-top: 12px;
+}
+
+.poster:nth-child(2) {
+  --frame-yaw: -2deg;
+  --frame-depth: 65px;
+  margin-top: 0;
+}
+
+.poster:nth-child(3) {
+  --frame-yaw: 2deg;
+  --frame-depth: 55px;
+  margin-top: 24px;
+}
+
+.poster:nth-child(4) {
+  --frame-yaw: -3deg;
+  --frame-depth: 40px;
+  margin-top: 10px;
+}
+
+/* Original artwork — unchanged */
+.poster img {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(10px) scale(.985);
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+}
+
+/* Frame edge */
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid rgba(235,205,150,.7);
+  box-shadow:
+    inset 0 0 22px rgba(0,0,0,.45),
+    0 0 16px rgba(198,166,107,.12);
+  transform: translateZ(13px);
+}
+
+/* Glass reflection */
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255,255,255,.15),
+    transparent 30%,
+    transparent 70%,
+    rgba(198,166,107,.12)
+  );
+  opacity: .55;
+  transform: translateZ(15px);
+}
+
+.poster-overlay {
+  z-index: 5;
+}
+
+/* Desktop interaction */
+@media (hover: hover) and (pointer: fine) {
+  .poster:hover:not(.is-expanded) {
+    transform:
+      translateZ(calc(var(--frame-depth) + 30px))
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(calc(var(--frame-yaw) + var(--tilt-y, 0deg)))
+      translateY(-8px);
+    border-color: var(--gold-light);
+    box-shadow:
+      0 35px 55px rgba(0,0,0,.75),
+      0 0 35px rgba(198,166,107,.22);
+  }
+}
+
+/* Selected frame moves forward */
+.poster.is-expanded {
+  z-index: 8;
+  transform: translateZ(95px) scale(1.045);
+  border-color: var(--gold-light);
+  box-shadow:
+    0 45px 90px rgba(0,0,0,.85),
+    0 0 45px rgba(198,166,107,.24);
+}
+
+/* iPhone exhibition layout */
+@media (max-width: 700px) {
+  .frames {
+    perspective: 1100px;
+  }
+
+  .poster-wall {
+    perspective: 1100px;
+    padding: 30px 3px 55px;
+    gap: 25px 16px;
+    transform: none;
+  }
+
+  .poster {
+    --frame-depth: 15px;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .poster:nth-child(1) {
+    --frame-yaw: 1.5deg;
+    margin-top: 8px;
+  }
+
+  .poster:nth-child(2) {
+    --frame-yaw: -1.5deg;
+    margin-top: 0;
+  }
+
+  .poster:nth-child(3) {
+    --frame-yaw: -1deg;
+    margin-top: 12px;
+  }
+
+  .poster:nth-child(4) {
+    --frame-yaw: 1deg;
+    margin-top: 4px;
+  }
+
+  .poster.is-expanded {
+    transform: translateZ(35px) scale(1.025);
+  }
+
+  .poster img {
+    transform: translateZ(5px);
+  }
+
+  .poster-wall::after {
+    display: none;
+  }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .poster-wall,
+  .poster,
+  .poster img {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 
