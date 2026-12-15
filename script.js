@@ -416,7 +416,7 @@ function openFilm(film, sourcePoster = null) {
   } else {
     revealDetail();
   }
- 
+}
 // ==========================================
 // CLOSE FILM DETAIL
 // ==========================================
