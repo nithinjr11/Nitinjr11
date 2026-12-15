@@ -648,13 +648,93 @@ if (inquiryForm && formStatus) {
    CINEMATIC POSTER-TO-SCREEN TRANSITION
 ========================================== */
 
+
 function animatePosterToScreen(poster, onComplete) {
   const originalImage = poster.querySelector('img');
 
-  if (!originalImage || !originalImage.complete) {
+  if (!originalImage) {
     onComplete();
     return;
   }
+
+  const start = originalImage.getBoundingClientRect();
+
+  const naturalWidth = originalImage.naturalWidth || start.width;
+  const naturalHeight = originalImage.naturalHeight || start.height;
+  const aspectRatio = naturalWidth / naturalHeight;
+
+  const maxWidth = window.innerWidth - 32;
+  const maxHeight = window.innerHeight - 48;
+
+  let targetWidth = Math.min(maxWidth, maxHeight * aspectRatio);
+  let targetHeight = targetWidth / aspectRatio;
+
+  const targetLeft = (window.innerWidth - targetWidth) / 2;
+  const targetTop = (window.innerHeight - targetHeight) / 2;
+
+  const layer = document.createElement('div');
+  layer.className = 'poster-transition-layer';
+
+  const image = document.createElement('img');
+  image.src = originalImage.src;
+  image.alt = originalImage.alt;
+
+  layer.appendChild(image);
+  document.body.appendChild(layer);
+
+  layer.style.opacity = '0';
+  layer.style.transition = 'opacity 0.25s ease';
+
+  image.style.position = 'absolute';
+  image.style.left = start.left + 'px';
+  image.style.top = start.top + 'px';
+  image.style.width = start.width + 'px';
+  image.style.height = start.height + 'px';
+  image.style.maxWidth = 'none';
+  image.style.objectFit = 'contain';
+  image.style.transition =
+    'left 0.95s cubic-bezier(.16,1,.3,1), ' +
+    'top 0.95s cubic-bezier(.16,1,.3,1), ' +
+    'width 0.95s cubic-bezier(.16,1,.3,1), ' +
+    'height 0.95s cubic-bezier(.16,1,.3,1)';
+
+  image.getBoundingClientRect();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      layer.style.opacity = '1';
+
+      image.style.left = targetLeft + 'px';
+      image.style.top = targetTop + 'px';
+      image.style.width = targetWidth + 'px';
+      image.style.height = targetHeight + 'px';
+    });
+  });
+
+  let finished = false;
+
+  function finishTransition() {
+    if (finished) return;
+    finished = true;
+
+    onComplete();
+
+    layer.style.opacity = '0';
+
+    setTimeout(() => {
+      layer.remove();
+    }, 600);
+  }
+
+  image.addEventListener('transitionend', (event) => {
+    if (event.propertyName === 'height') {
+      finishTransition();
+    }
+  });
+
+  setTimeout(finishTransition, 1300);
+}
+
 
   const start = originalImage.getBoundingClientRect();
 
