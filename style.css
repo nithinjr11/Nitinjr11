@@ -3220,3 +3220,48 @@ a:focus-visible {
     transform: translateY(0);
   }
 }
+/* ==========================================
+   SELECTED POSTER — GOLDEN LIGHT SWEEP
+========================================== */
+
+.poster.is-selected {
+  z-index: 20;
+  transform: translateZ(100px) scale(1.055);
+  border-color: var(--gold-light);
+  box-shadow:
+    0 35px 80px rgba(0,0,0,.85),
+    0 0 25px rgba(198,166,107,.45),
+    0 0 60px rgba(198,166,107,.22);
+}
+
+.poster.is-selected::before {
+  inset: -3px;
+  border: 3px solid transparent;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg 250deg,
+      rgba(198,166,107,.3) 280deg,
+      #fff1c7 315deg,
+      #c6a66b 335deg,
+      transparent 360deg
+    ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: goldenFrameTravel 1.8s linear infinite;
+}
+
+@keyframes goldenFrameTravel {
+  to {
+    transform: translateZ(13px) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster.is-selected::before {
+    animation: none;
+  }
+}
