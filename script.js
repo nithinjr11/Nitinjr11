@@ -208,6 +208,7 @@ const screenplayLink = document.getElementById('screenplay-link');
 function resetPosters() {
   posters.forEach(poster => {
     poster.classList.remove('is-expanded');
+    poster.classList.remove('is-selected');
     poster.setAttribute('aria-pressed', 'false');
 
     const action = poster.querySelector('.poster-action');
@@ -217,7 +218,6 @@ function resetPosters() {
     }
   });
 }
-
 
 // ==========================================
 // CLEAR MEDIA
