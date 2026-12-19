@@ -645,6 +645,8 @@ if (inquiryForm && formStatus) {
 
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
+    wall.style.setProperty("--light-x", `${x * 100}%`);
+wall.style.setProperty("--light-y", `${y * 100}%`);
 
     const rotateY = (x - 0.5) * 2.5;
     const rotateX = (0.5 - y) * 1.8;
@@ -663,6 +665,8 @@ if (inquiryForm && formStatus) {
   wall.addEventListener("pointerleave", () => {
     wall.style.setProperty("--room-tilt-x", "0deg");
     wall.style.setProperty("--room-tilt-y", "0deg");
+    wall.style.setProperty("--light-x", "50%");
+wall.style.setProperty("--light-y", "35%");
   });
 })();
   /* ==========================================
