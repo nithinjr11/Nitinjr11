@@ -870,8 +870,8 @@ function animatePosterToScreen(poster, onComplete) {
       (viewportHeight + rect.height)
     ));
 
-    const cameraX = 48 + progress * 4;
-    const cameraY = 40 + progress * 4;
+    const cameraX = 38 + progress * 24;
+const cameraY = 25 + progress * 35;
 
     wall.style.setProperty('--camera-x', `${cameraX}%`);
     wall.style.setProperty('--camera-y', `${cameraY}%`);
