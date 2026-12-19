@@ -759,5 +759,51 @@ function animatePosterToScreen(poster, onComplete) {
   setTimeout(finishTransition, 1300);
 }
 
+/* ==========================================
+   HALL OF FRAMES — SCROLL DEPTH MOVEMENT
+========================================== */
+
+(() => {
+  const wall = document.querySelector('.poster-wall');
+  if (!wall) return;
+
+  const posters = wall.querySelectorAll('.poster');
+  if (!posters.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  let ticking = false;
+
+  function updatePosterDepth() {
+    const viewportCenter = window.innerHeight / 2;
+
+    posters.forEach((poster) => {
+      const rect = poster.getBoundingClientRect();
+      const posterCenter = rect.top + rect.height / 2;
+
+      const distance = posterCenter - viewportCenter;
+      const movement = Math.max(-16, Math.min(16, distance * 0.025));
+
+      poster.style.translate = `0px ${movement}px`;
+    });
+
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      window.requestAnimationFrame(updatePosterDepth);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+
+  updatePosterDepth();
+})();
+
 
   
