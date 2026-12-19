@@ -818,10 +818,6 @@ function animatePosterToScreen(poster, onComplete) {
     return;
   }
 
-  if (window.matchMedia('(max-width: 700px)').matches) {
-    return;
-  }
-
   let ticking = false;
 
   function updateCamera() {
