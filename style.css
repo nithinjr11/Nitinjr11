@@ -2836,7 +2836,7 @@ a:focus-visible {
   position: relative;
   isolation: isolate;
   perspective: 1800px;
-  perspective-origin: 50% 42%;
+ perspective-origin: var(--camera-x, 50%) var(--camera-y, 42%);
   transform-style: preserve-3d;
   transform:
     rotateX(var(--room-tilt-x))
