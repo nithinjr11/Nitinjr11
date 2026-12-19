@@ -735,9 +735,11 @@ function animatePosterToScreen(poster, onComplete) {
   let finished = false;
 
   function finishTransition() {
-    if (finished) return;
-    finished = true;
+  if (finished) return;
+  finished = true;
 
+  // HOLD THE FULL-SCREEN POSTER FOR ONE SECOND
+  setTimeout(() => {
     onComplete();
 
     layer.style.opacity = '0';
@@ -745,8 +747,9 @@ function animatePosterToScreen(poster, onComplete) {
     setTimeout(() => {
       layer.remove();
     }, 600);
-  }
 
+  }, 1000);
+}
   image.addEventListener('transitionend', (event) => {
     if (event.propertyName === 'height') {
       finishTransition();
