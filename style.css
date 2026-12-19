@@ -3281,39 +3281,3 @@ a:focus-visible {
     animation: none;
   }
 }
-
-/* ==========================================
-   STAGE 7 — CINEMATIC CAMERA DEPTH
-========================================== */
-
-.poster-wall {
-  transition:
-    transform .7s cubic-bezier(.2,.7,.3,1);
-  will-change: transform;
-}
-
-.poster {
-  will-change: transform;
-}
-
-/* Smooth camera movement on mobile */
-@media (max-width: 700px) {
-  .poster-wall {
-    transform-origin: 50% 50%;
-    transform: rotateX(var(--camera-tilt, 0deg));
-  }
-}
-
-/* Keep the camera still when reduced motion is preferred */
-@media (prefers-reduced-motion: reduce) {
-  .poster-wall {
-    transition: none !important;
-    transform: none !important;
-    will-change: auto;
-  }
-
-  .poster {
-    will-change: auto;
-  }
-}
-
