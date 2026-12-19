@@ -320,9 +320,20 @@ h2 em {
 /* HALL OF FRAMES */
 
 .frames {
+  position: relative;
+  isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 60%, rgba(93,63,30,.09), transparent 60%),
-    #0b0b0b;
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(198,166,107,.12),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(0,0,0,.72) 100%
+    ),
+    #080808;
   overflow: hidden;
 }
 
