@@ -805,5 +805,60 @@ function animatePosterToScreen(poster, onComplete) {
   updatePosterDepth();
 })();
 
+/* ==========================================
+   STAGE 7 — CINEMATIC SCROLL CAMERA
+========================================== */
+
+(() => {
+  const wall = document.querySelector('.poster-wall');
+
+  if (!wall) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  if (window.matchMedia('(max-width: 700px)').matches) {
+    return;
+  }
+
+  let ticking = false;
+
+  function updateCamera() {
+    const rect = wall.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+
+    const progress =
+      (viewportHeight - rect.top) /
+      (viewportHeight + rect.height);
+
+    const clamped = Math.max(0, Math.min(1, progress));
+
+    const tilt = (clamped - 0.5) * 2;
+
+    wall.style.setProperty(
+      '--camera-tilt',
+      `${tilt * 1.2}deg`
+    );
+
+    ticking = false;
+  }
+
+  function requestCameraUpdate() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateCamera);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', requestCameraUpdate, {
+    passive: true
+  });
+
+  window.addEventListener('resize', requestCameraUpdate);
+
+  updateCamera();
+})();
+
 
   
