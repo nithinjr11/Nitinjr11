@@ -669,6 +669,46 @@ wall.style.setProperty("--light-y", `${y * 100}%`);
 wall.style.setProperty("--light-y", "35%");
   });
 })();
+
+/* HALL OF FRAMES — TOUCH SPOTLIGHT */
+
+(() => {
+  const wall = document.querySelector(".poster-wall");
+  if (!wall) return;
+
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) return;
+
+  wall.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch") return;
+
+    const rect = wall.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = Math.max(0, Math.min(1,
+      (event.clientX - rect.left) / rect.width
+    ));
+
+    const y = Math.max(0, Math.min(1,
+      (event.clientY - rect.top) / rect.height
+    ));
+
+    wall.style.setProperty("--light-x", `${x * 100}%`);
+    wall.style.setProperty("--light-y", `${y * 100}%`);
+  }, { passive: true });
+
+  wall.addEventListener("pointerup", () => {
+    wall.style.setProperty("--light-x", "50%");
+    wall.style.setProperty("--light-y", "35%");
+  });
+
+  wall.addEventListener("pointercancel", () => {
+    wall.style.setProperty("--light-x", "50%");
+    wall.style.setProperty("--light-y", "35%");
+  });
+})();
+
   /* ==========================================
    CINEMATIC POSTER-TO-SCREEN TRANSITION
 ========================================== */
