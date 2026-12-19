@@ -848,3 +848,46 @@ function animatePosterToScreen(poster, onComplete) {
 
   updatePosterDepth();
 })();
+
+/* HALL OF FRAMES — CINEMATIC CAMERA DRIFT */
+
+(() => {
+  const wall = document.querySelector('.poster-wall');
+  if (!wall) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  let ticking = false;
+
+  function updateCamera() {
+    const rect = wall.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+
+    const progress = Math.max(0, Math.min(1,
+      (viewportHeight - rect.top) /
+      (viewportHeight + rect.height)
+    ));
+
+    const cameraX = 48 + progress * 4;
+    const cameraY = 40 + progress * 4;
+
+    wall.style.setProperty('--camera-x', `${cameraX}%`);
+    wall.style.setProperty('--camera-y', `${cameraY}%`);
+
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateCamera);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+
+  updateCamera();
+})();
