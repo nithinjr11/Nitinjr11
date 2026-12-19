@@ -3298,3 +3298,39 @@ a:focus-visible {
     animation: none;
   }
 }
+/* HALL OF FRAMES — CINEMATIC DUST PARTICLES */
+
+.frames::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .32;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgba(255,230,180,.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 22% 72%, rgba(255,230,180,.7) 50%, transparent 100%),
+    radial-gradient(2px 2px at 38% 35%, rgba(255,230,180,.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 53% 82%, rgba(255,230,180,.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 68% 22%, rgba(255,230,180,.7) 50%, transparent 100%),
+    radial-gradient(2px 2px at 84% 58%, rgba(255,230,180,.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 94% 12%, rgba(255,230,180,.8) 50%, transparent 100%);
+  animation: cinematicDust 18s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicDust {
+  from {
+    transform: translateY(0);
+    opacity: .18;
+  }
+  to {
+    transform: translateY(-24px);
+    opacity: .38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frames::before {
+    animation: none;
+  }
+}
