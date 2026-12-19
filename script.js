@@ -481,9 +481,24 @@ document.addEventListener('click', function(event) {
 
   if (!film || !detail) return;
 
-  resetPosters();
-  openFilm(film);
+  // FIRST TAP: illuminate and select the poster
+  if (!poster.classList.contains('is-selected')) {
+    resetPosters();
+
+    poster.classList.add('is-selected');
+    poster.classList.add('is-expanded');
+    poster.setAttribute('aria-pressed', 'true');
+
+    const action = poster.querySelector('.poster-action');
+    if (action) action.textContent = 'TAP AGAIN TO ENTER ↗';
+
+    return;
+  }
+
+  // SECOND TAP: expand poster and enter its film page
+  openFilm(film, poster);
 }, true);
+
 
 // ESCAPE KEY
 document.addEventListener('keydown', event => {
