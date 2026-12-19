@@ -296,7 +296,7 @@ function createImageGallery(container, images, title, className) {
 
     image.src = src;
     image.alt = title + ' — ' + className + ' ' + (index + 1);
-    image.loading = 'lazy';
+    image.loading = className === 'alternate poster' ? 'eager' : 'lazy';
 
     container.appendChild(image);
   });
