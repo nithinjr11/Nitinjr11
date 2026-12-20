@@ -3391,3 +3391,52 @@ a:focus-visible {
     animation: none;
   }
 }
+/* FILM DETAIL — CINEMATIC PROJECT OPENING */
+
+.detail-content {
+  position: relative;
+  isolation: isolate;
+  padding: 95px 0;
+  border-bottom: 1px solid rgba(198,166,107,.2);
+}
+
+.detail-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 18% 45%,
+      rgba(198,166,107,.13),
+      transparent 48%
+    );
+}
+
+.detail-poster-wrap {
+  position: relative;
+  padding: 14px;
+  border-color: rgba(198,166,107,.4);
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.65),
+    0 0 45px rgba(198,166,107,.09);
+}
+
+.detail-poster {
+  transition: transform .6s ease;
+}
+
+.detail-poster-wrap:hover .detail-poster {
+  transform: scale(1.015);
+}
+
+.detail-title {
+  letter-spacing: 2px;
+  text-shadow: 0 8px 35px rgba(198,166,107,.12);
+}
+
+.detail-description {
+  max-width: 620px;
+  line-height: 2.1;
+}
