@@ -367,6 +367,10 @@ if (openingCategory) openingCategory.textContent = film.category;
 
 
   // STORYBOARD
+  storyboardGallery.classList.toggle(
+  'animals-storyboard',
+  film.title === 'ANIMALS'
+);
   const hasStoryboards = createImageGallery(
     storyboardGallery,
     film.storyboards,
