@@ -3793,11 +3793,13 @@ a:focus-visible {
     transition: none;
   }
 }
-/* ANIMALS — CRIMSON STORYBOARD FRAMES */
+/* ANIMALS — STRONGER CRIMSON STORYBOARD FRAMES */
 
 .storyboard-gallery.animals-storyboard img {
-  border: 1px solid rgba(139, 23, 31, .65);
-  box-shadow: 0 8px 30px rgba(100, 10, 20, .16);
+  border: 2px solid #8B171F;
+  box-shadow:
+    0 0 0 2px rgba(139,23,31,.12),
+    0 10px 35px rgba(139,23,31,.25);
   transition:
     border-color .5s ease,
     box-shadow .5s ease,
@@ -3805,7 +3807,9 @@ a:focus-visible {
 }
 
 .storyboard-gallery.animals-storyboard img:hover {
-  border-color: #8B171F;
-  box-shadow: 0 12px 38px rgba(139, 23, 31, .28);
+  border-color: #C02A36;
+  box-shadow:
+    0 0 0 3px rgba(192,42,54,.15),
+    0 14px 42px rgba(139,23,31,.38);
   transform: translateY(-5px);
 }
