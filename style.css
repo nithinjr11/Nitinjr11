@@ -3335,3 +3335,41 @@ a:focus-visible {
     animation: none;
   }
 }
+/* HALL OF FRAMES — CINEMATIC LENS GLOW */
+
+.frames::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 55% 38% at 50% 45%,
+      rgba(198, 166, 107, 0.12),
+      rgba(198, 166, 107, 0.045) 45%,
+      transparent 75%
+    );
+
+  opacity: 0.85;
+  animation: lensGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes lensGlow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frames::after {
+    animation: none;
+  }
+}
