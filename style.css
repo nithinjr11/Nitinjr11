@@ -3458,39 +3458,9 @@ a:focus-visible {
 
 /* CINEMATIC PROJECTOR BEAM */
 /* SOFT CINEMATIC PROJECTOR LIGHT */
+
+/* VISIBLE CINEMATIC PROJECTOR BEAMS */
 .detail-opening::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      115deg,
-      transparent 5%,
-      rgba(255,220,170,.025) 22%,
-      rgba(255,225,185,.09) 40%,
-      rgba(255,220,170,.035) 58%,
-      transparent 78%
-    ),
-    linear-gradient(
-      65deg,
-      transparent 35%,
-      rgba(255,225,185,.045) 55%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse at 15% 0%,
-      rgba(255,220,170,.12),
-      transparent 55%
-    );
-
-  filter: blur(28px);
-  opacity: .85;
-}
-/* CINEMATIC DUST AND SMOKE */
-.detail-opening::after {
   content: "";
   position: absolute;
   inset: -15%;
@@ -3498,32 +3468,66 @@ a:focus-visible {
   pointer-events: none;
 
   background:
-    radial-gradient(2px 2px at 12% 25%, rgba(255,235,195,.65) 50%, transparent 100%),
-    radial-gradient(1px 1px at 28% 65%, rgba(255,235,195,.6) 50%, transparent 100%),
-    radial-gradient(2px 2px at 46% 35%, rgba(255,235,195,.5) 50%, transparent 100%),
-    radial-gradient(1px 1px at 63% 72%, rgba(255,235,195,.65) 50%, transparent 100%),
-    radial-gradient(2px 2px at 78% 22%, rgba(255,235,195,.5) 50%, transparent 100%),
-    radial-gradient(1px 1px at 90% 55%, rgba(255,235,195,.6) 50%, transparent 100%),
-    linear-gradient(115deg, transparent 20%, rgba(255,220,170,.035) 48%, transparent 75%),
-    linear-gradient(65deg, transparent 30%, rgba(255,230,195,.025) 55%, transparent 80%);
+    linear-gradient(
+      115deg,
+      transparent 12%,
+      rgba(255,225,180,.02) 24%,
+      rgba(255,225,180,.18) 42%,
+      rgba(255,225,180,.09) 53%,
+      transparent 72%
+    );
+
+  clip-path: polygon(0 0, 48% 0, 100% 100%, 28% 100%);
+  filter: blur(32px);
+  opacity: .95;
+  mix-blend-mode: screen;
+}
+
+/* DUST PARTICLES AND MOVING SMOKE */
+.detail-opening::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(3px 3px at 12% 22%, rgba(255,245,220,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 24% 48%, rgba(255,235,195,.9) 50%, transparent 100%),
+    radial-gradient(3px 3px at 35% 18%, rgba(255,245,220,.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 43% 67%, rgba(255,235,195,.9) 50%, transparent 100%),
+    radial-gradient(3px 3px at 56% 32%, rgba(255,245,220,.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 68% 58%, rgba(255,235,195,.9) 50%, transparent 100%),
+    radial-gradient(3px 3px at 79% 25%, rgba(255,245,220,.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 72%, rgba(255,235,195,.9) 50%, transparent 100%),
+    radial-gradient(ellipse at 35% 45%, rgba(210,185,145,.09), transparent 38%),
+    radial-gradient(ellipse at 70% 65%, rgba(210,185,145,.07), transparent 42%),
+    linear-gradient(115deg, transparent 20%, rgba(255,225,185,.07) 48%, transparent 75%);
 
   background-size: 100% 100%;
-  filter: blur(1px);
-  opacity: .65;
-  animation: projectorAtmosphere 18s ease-in-out infinite alternate;
+  filter: blur(1.5px);
+  opacity: .85;
+  mix-blend-mode: screen;
+  animation: projectorSmoke 12s ease-in-out infinite alternate;
 }
 
-@keyframes projectorAtmosphere {
+@keyframes projectorSmoke {
   0% {
-    transform: translate3d(-1%, 1%, 0) scale(1);
-    opacity: .4;
+    transform: translate(-2%, 1%) scale(1);
+    opacity: .55;
   }
+
   100% {
-    transform: translate3d(1%, -2%, 0) scale(1.05);
-    opacity: .75;
+    transform: translate(2%, -2%) scale(1.08);
+    opacity: .95;
   }
 }
 
+/* KEEP FILM TITLE ABOVE THE LIGHT */
+.detail-opening-content {
+  position: relative;
+  z-index: 2;
+}
 /* Keep title above the atmosphere */
 .detail-opening-content {
   position: relative;
