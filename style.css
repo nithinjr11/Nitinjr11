@@ -3457,9 +3457,9 @@ a:focus-visible {
 }
 
 /* CINEMATIC PROJECTOR BEAM */
-/* SOFT CINEMATIC PROJECTOR LIGHT */
 
-/* VISIBLE CINEMATIC PROJECTOR BEAMS */
+
+/* SOFT CORNER PROJECTOR BEAM */
 .detail-opening::before {
   content: "";
   position: absolute;
@@ -3470,18 +3470,25 @@ a:focus-visible {
   background:
     linear-gradient(
       115deg,
-      transparent 12%,
-      rgba(255,225,180,.02) 24%,
-      rgba(255,225,180,.18) 42%,
-      rgba(255,225,180,.09) 53%,
-      transparent 72%
+      transparent 8%,
+      rgba(255, 225, 180, .025) 22%,
+      rgba(255, 225, 180, .13) 42%,
+      rgba(255, 225, 180, .08) 58%,
+      transparent 82%
     );
 
-  clip-path: polygon(0 0, 48% 0, 100% 100%, 28% 100%);
-  filter: blur(32px);
-  opacity: .95;
+  clip-path: polygon(
+    0 0,
+    24% 0,
+    100% 100%,
+    42% 100%
+  );
+
+  filter: blur(45px);
+  opacity: .85;
   mix-blend-mode: screen;
 }
+
 
 /* DUST PARTICLES AND MOVING SMOKE */
 .detail-opening::after {
