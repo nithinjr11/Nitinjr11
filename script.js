@@ -919,3 +919,27 @@ const cameraY = 25 + progress * 35;
 
   observer.observe(statement);
 })();
+/* RECOGNITION — CINEMATIC SCROLL REVEAL */
+
+(() => {
+  const awards = document.querySelectorAll('.award-card');
+
+  if (!awards.length) return;
+
+  awards.forEach((card) => {
+    card.classList.add('reveal-ready');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  awards.forEach((card) => observer.observe(card));
+})();
