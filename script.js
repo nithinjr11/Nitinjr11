@@ -898,3 +898,24 @@ const cameraY = 25 + progress * 35;
 
   updateCamera();
 })();
+/* BEYOND THE FRAME — SCROLL REVEAL */
+
+(() => {
+  const statement = document.querySelector('.filmmaker-statement');
+  if (!statement) return;
+
+  statement.classList.add('reveal-ready');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        statement.classList.add('is-visible');
+        observer.unobserve(statement);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  observer.observe(statement);
+})();
