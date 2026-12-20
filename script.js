@@ -943,3 +943,27 @@ const cameraY = 25 + progress * 35;
 
   awards.forEach((card) => observer.observe(card));
 })();
+/* FILMOGRAPHY — CINEMATIC SCROLL REVEAL */
+
+(() => {
+  const films = document.querySelectorAll('.film-row');
+
+  if (!films.length) return;
+
+  films.forEach((film) => {
+    film.classList.add('reveal-ready');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  films.forEach((film) => observer.observe(film));
+})();
