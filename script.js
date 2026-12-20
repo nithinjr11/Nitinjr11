@@ -967,3 +967,25 @@ const cameraY = 25 + progress * 35;
 
   films.forEach((film) => observer.observe(film));
 })();
+/* ANIMALS — CINEMATIC TITLE REVEAL */
+
+(() => {
+  const title = document.querySelector('.upcoming h2');
+  if (!title) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    title.classList.add('is-visible');
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        title.classList.add('is-visible');
+        observer.unobserve(title);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  observer.observe(title);
+})();
