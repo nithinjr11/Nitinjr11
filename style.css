@@ -878,9 +878,19 @@ h2 em {
 }
 
 .upcoming h2 {
-  font-size: clamp(65px,12vw,130px);
-  letter-spacing: 3px;
-  margin: 30px 0 50px;
+  font-size:clamp(65px,12vw,130px);
+  letter-spacing:3px;
+  margin:30px 0 50px;
+  color:#8B171F;
+  text-shadow:0 0 25px rgba(139,23,31,.28);
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+
+.upcoming h2.is-visible {
+  opacity:1;
+  transform:translateY(0);
 }
 
 .upcoming-grid {
