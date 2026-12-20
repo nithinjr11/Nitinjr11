@@ -3440,3 +3440,109 @@ a:focus-visible {
   max-width: 620px;
   line-height: 2.1;
 }
+/* FILM DETAIL — CINEMATIC TITLE OPENING */
+
+.detail-opening {
+  position: relative;
+  min-height: 85vh;
+  min-height: 85svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  border-bottom: 1px solid rgba(198,166,107,.25);
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(198,166,107,.16),
+      transparent 48%
+    ),
+    linear-gradient(
+      to bottom,
+      #080808,
+      #11100e 55%,
+      #080808
+    );
+}
+
+.detail-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(255,220,170,.035) 50%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(0,0,0,.7) 100%
+    );
+}
+
+.detail-opening-content {
+  width: 100%;
+  padding: 70px 20px;
+  animation: openingReveal 1.4s ease both;
+}
+
+.opening-kicker,
+.opening-number,
+.opening-category,
+.opening-scroll {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.opening-number {
+  margin-top: 35px;
+  color: #8d795b;
+}
+
+.opening-title {
+  margin: 22px 0;
+  color: #f1e5d0;
+  font-family: var(--serif);
+  font-size: clamp(65px, 13vw, 150px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  line-height: 1;
+  text-shadow: 0 10px 50px rgba(198,166,107,.2);
+}
+
+.opening-category {
+  color: #b9ad9b;
+  letter-spacing: 3px;
+}
+
+.opening-scroll {
+  margin-top: 85px;
+  color: #8c806d;
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+@keyframes openingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-opening-content {
+    animation: none;
+  }
+}
