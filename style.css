@@ -3813,3 +3813,26 @@ a:focus-visible {
     0 14px 42px rgba(139,23,31,.38);
   transform: translateY(-5px);
 }
+/* ANIMALS — CRIMSON DETAIL OPENING */
+
+.animals-detail .detail-opening {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(139, 23, 31, .22),
+      transparent 60%
+    ),
+    #050505;
+}
+
+.animals-detail .opening-title {
+  color: #8B171F;
+  text-shadow:
+    0 0 18px rgba(139, 23, 31, .35),
+    0 0 45px rgba(139, 23, 31, .15);
+}
+
+.animals-detail .opening-category,
+.animals-detail .opening-number {
+  color: #B34A50;
+}
