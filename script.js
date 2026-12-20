@@ -320,6 +320,9 @@ savedGalleryScrollY = window.scrollY;
   const title = detail.querySelector('.detail-title');
   const description = detail.querySelector('.detail-description');
   const meta = detail.querySelector('.detail-meta');
+  const openingNumber = detail.querySelector('.opening-number');
+const openingTitle = detail.querySelector('.opening-title');
+const openingCategory = detail.querySelector('.opening-category');
 
   // FILM INFORMATION
   if (image) {
@@ -332,6 +335,10 @@ savedGalleryScrollY = window.scrollY;
   if (title) title.textContent = film.title;
   if (description) description.textContent = film.description;
   if (meta) meta.textContent = film.meta;
+  // CINEMATIC TITLE OPENING
+if (openingNumber) openingNumber.textContent = film.number;
+if (openingTitle) openingTitle.textContent = film.title;
+if (openingCategory) openingCategory.textContent = film.category;
 
 
   // VIDEOS
