@@ -1065,9 +1065,12 @@ h2 em {
 /* CONTACT */
 
 .contact {
+  position: relative;
+  isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 75%, rgba(111,78,40,.13), transparent 55%),
-    #090909;
+    radial-gradient(ellipse at 18% 18%, rgba(198,166,107,.13), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(111,78,40,.10), transparent 48%),
+    linear-gradient(180deg, #090909 0%, #0c0a08 55%, #090909 100%);
   padding-bottom: 35px;
 }
 
