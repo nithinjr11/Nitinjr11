@@ -3748,3 +3748,33 @@ a:focus-visible {
 .film-row:hover h3 {
   color: var(--gold);
 }
+/* FILMOGRAPHY — REVEAL ANIMATION */
+
+.film-row.reveal-ready {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity .9s ease,
+    transform .9s ease;
+}
+
+.film-row.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.film-row:nth-child(2) {
+  transition-delay: .15s;
+}
+
+.film-row:nth-child(3) {
+  transition-delay: .3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-row.reveal-ready {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
