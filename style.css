@@ -3457,21 +3457,37 @@ a:focus-visible {
 }
 
 /* CINEMATIC PROJECTOR BEAM */
+/* SOFT CINEMATIC PROJECTOR LIGHT */
 .detail-opening::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -20%;
   z-index: -1;
   pointer-events: none;
+
   background:
     linear-gradient(
-      180deg,
-      rgba(255,225,180,.22) 0%,
-      rgba(255,215,160,.10) 38%,
-      rgba(255,210,150,.025) 75%,
-      transparent 100%
+      115deg,
+      transparent 5%,
+      rgba(255,220,170,.025) 22%,
+      rgba(255,225,185,.09) 40%,
+      rgba(255,220,170,.035) 58%,
+      transparent 78%
+    ),
+    linear-gradient(
+      65deg,
+      transparent 35%,
+      rgba(255,225,185,.045) 55%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(255,220,170,.12),
+      transparent 55%
     );
-  clip-path: polygon(48% 0, 52% 0, 88% 100%, 12% 100%);
+
+  filter: blur(28px);
+  opacity: .85;
 }
 
 .detail-opening-content {
