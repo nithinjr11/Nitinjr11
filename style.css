@@ -3613,7 +3613,7 @@ a:focus-visible {
   padding: 55px 45px;
   text-align: center;
   border-top: 1px solid rgba(198,166,107,.35);
-  border-bottom: 1px solid rgba(198,166,107,.35);
+border-bottom: none;
   background:
     radial-gradient(
       ellipse at center,
