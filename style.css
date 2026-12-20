@@ -3676,4 +3676,17 @@ a:focus-visible {
     font-size: 13px;
   }
 }
+/* BEYOND THE FRAME — SCROLL REVEAL */
 
+.filmmaker-statement.reveal-ready {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s ease;
+}
+
+.filmmaker-statement.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
