@@ -339,7 +339,8 @@ const openingCategory = detail.querySelector('.opening-category');
 if (openingNumber) openingNumber.textContent = film.number;
 if (openingTitle) openingTitle.textContent = film.title;
 if (openingCategory) openingCategory.textContent = film.category;
-
+// ANIMALS — CRIMSON DETAIL THEME
+detail.classList.toggle('animals-detail', film.title === 'ANIMALS');
 
   // VIDEOS
   if (videoList && videoSection && film.videos.length > 0) {
