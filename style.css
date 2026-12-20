@@ -3712,3 +3712,39 @@ a:focus-visible {
 .award-card:nth-child(3) {
   transition-delay: 0.3s;
 }
+/* FILMOGRAPHY — CINEMATIC REFINEMENT */
+
+.film-row {
+  position: relative;
+  transition:
+    padding-left .5s ease,
+    border-color .5s ease;
+}
+
+.film-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width .6s ease;
+}
+
+.film-row:hover {
+  padding-left: 15px;
+  border-color: rgba(198,166,107,.4);
+}
+
+.film-row:hover::before {
+  width: 100%;
+}
+
+.film-row h3 {
+  transition: color .4s ease;
+}
+
+.film-row:hover h3 {
+  color: var(--gold);
+}
