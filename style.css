@@ -3460,32 +3460,34 @@ a:focus-visible {
 
 
 /* SOFT CORNER PROJECTOR BEAM */
+
+/* PREMIUM SOFT CINEMATIC AMBIENCE */
 .detail-opening::before {
   content: "";
   position: absolute;
-  inset: -15%;
+  inset: -20%;
   z-index: 0;
   pointer-events: none;
 
   background:
-    linear-gradient(
-      115deg,
-      transparent 8%,
-      rgba(255, 225, 180, .025) 22%,
-      rgba(255, 225, 180, .13) 42%,
-      rgba(255, 225, 180, .08) 58%,
-      transparent 82%
+    radial-gradient(
+      ellipse at 20% 25%,
+      rgba(198, 166, 107, .12),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(198, 166, 107, .08),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255, 235, 205, .035),
+      transparent 65%
     );
 
-  clip-path: polygon(
-    0 0,
-    24% 0,
-    100% 100%,
-    42% 100%
-  );
-
-  filter: blur(45px);
-  opacity: .85;
+  filter: blur(65px);
+  opacity: .8;
   mix-blend-mode: screen;
 }
 
