@@ -323,6 +323,24 @@ h2 em {
   position: relative;
   isolation: isolate;
   background:
+    linear-gradient(
+      118deg,
+      transparent 35%,
+      rgba(255,220,170,.025) 46%,
+      transparent 49%
+    ),
+    linear-gradient(
+      108deg,
+      transparent 55%,
+      rgba(255,220,170,.035) 62%,
+      transparent 66%
+    ),
+    linear-gradient(
+      125deg,
+      transparent 15%,
+      rgba(255,220,170,.02) 25%,
+      transparent 29%
+    ),
     radial-gradient(
       ellipse at 50% 42%,
       rgba(198,166,107,.12),
