@@ -866,10 +866,15 @@ h2 em {
   line-height: 2;
 }
 
-/* UPCOMING */
-
+/* UPCOMING — ANIMALS CINEMATIC ATMOSPHERE */
 .upcoming {
-  background: #10100f;
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(110, 12, 22, .18),
+      transparent 55%
+    ),
+    #0b0909;
 }
 
 .upcoming h2 {
