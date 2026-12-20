@@ -1075,10 +1075,18 @@ h2 em {
 }
 
 .contact h2 {
-  font-size: clamp(48px,8vw,100px);
-  line-height: 1.02;
-  margin-bottom: 35px;
-  letter-spacing: -2px;
+  position: relative;
+  font-size: clamp(52px,9vw,112px);
+  line-height: .98;
+  margin-bottom: 45px;
+  letter-spacing: -3px;
+  text-shadow: 0 8px 35px rgba(0,0,0,.45);
+}
+
+.contact h2 em {
+  color: var(--gold);
+  font-style: italic;
+  text-shadow: 0 0 35px rgba(198,166,107,.16);
 }
 
 .contact-intro {
@@ -1102,8 +1110,10 @@ h2 em {
 .contact-details {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
-  margin-bottom: 75px;
+  gap: 35px;
+  margin-top: 15px;
+  margin-bottom: 90px;
+  align-items: center;
 }
 
 .contact-details .email,
@@ -1111,9 +1121,10 @@ h2 em {
   display: inline-block;
   color: var(--gold-light);
   font-size: 13px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gold);
-  transition: color .3s, border-color .3s;
+  letter-spacing: .5px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(198,166,107,.5);
+  transition: color .4s, border-color .4s, letter-spacing .4s;
 }
 
 .contact-details a:hover {
@@ -1149,24 +1160,27 @@ h2 em {
 .form-field select,
 .form-field textarea {
   width: 100%;
-  background: rgba(255,255,255,.015);
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent);
   border: 0;
-  border-bottom: 1px solid rgba(198,166,107,.28);
+  border-bottom: 1px solid rgba(198,166,107,.32);
   border-radius: 0;
   outline: none;
-  padding: 15px 2px;
+  padding: 17px 5px;
   color: var(--white);
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 300;
-  transition: border-color .3s, background .3s;
+  letter-spacing: .3px;
+  transition: border-color .4s, background .4s, padding .4s;
 }
 
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
   border-color: var(--gold-light);
-  background: rgba(198,166,107,.035);
+  background: linear-gradient(180deg, rgba(198,166,107,.07), transparent);
+  padding-left: 10px;
+  box-shadow: 0 8px 22px -18px rgba(198,166,107,.7);
 }
 
 .form-field input::placeholder,
@@ -1203,27 +1217,31 @@ h2 em {
 }
 
 .submit-inquiry {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 35px;
   width: 100%;
-  max-width: 310px;
-  margin-top: 30px;
-  padding: 19px 22px;
-  background: transparent;
+  max-width: 330px;
+  margin-top: 35px;
+  padding: 21px 24px;
+  background: linear-gradient(110deg, rgba(198,166,107,.12), transparent);
   border: 1px solid var(--gold);
   color: var(--gold-light);
   font-family: var(--sans);
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
   cursor: pointer;
-  transition: background .3s, color .3s, border-color .3s;
+  overflow: hidden;
+  transition: background .45s, color .45s, box-shadow .45s, transform .45s;
 }
 
 .submit-inquiry:hover {
   background: var(--gold);
   color: #090909;
+  box-shadow: 0 8px 35px rgba(198,166,107,.18);
+  transform: translateY(-3px);
 }
 
 .submit-arrow {
@@ -1239,7 +1257,16 @@ h2 em {
   opacity: .6;
   cursor: wait;
 }
+.submit-inquiry:active {
+  transform: scale(.98);
+  box-shadow: 0 3px 18px rgba(198,166,107,.2);
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .submit-inquiry {
+    transition: none;
+  }
+}
 .form-status {
   min-height: 24px;
   margin-top: 20px;
@@ -1581,7 +1608,11 @@ h2 em {
     margin-top: 75px;
     line-height: 2;
   }
-
+.contact h2 {
+  font-size: clamp(43px, 11vw, 68px);
+  letter-spacing: -1.8px;
+  margin-bottom: 32px;
+}
   .contact-intro {
     margin-bottom: 32px;
   }
