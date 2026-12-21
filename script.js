@@ -994,3 +994,88 @@ const cameraY = 25 + progress * 35;
 
   observer.observe(title);
 })();
+
+/* CINEMA MUSEUM — 29 FILM POSTERS */
+
+(() => {
+  const orbit = document.getElementById('cinema-orbit');
+  if (!orbit) return;
+
+  const posterFiles = [
+    '500-days of summer.JPG',
+    'American-psycho.JPG',
+    'Arjunreddy.JPG',
+    'Bahubali .jpg',
+    'Basha.JPG',
+    'Batman.jpg',
+    'Dune.JPG',
+    'Fightclub.JPG',
+    'Goodfellas.JPG',
+    'Incendies.JPG',
+    'Inception.JPG',
+    'Inglorious Bastards .JPG',
+    'Interstellar.JPG',
+    'Joker.jpg',
+    'Khaleja.JPG',
+    'Mahanadhi.JPG',
+    'Memento.JPG',
+    'OldBoy.JPG',
+    'Oppenheimer .JPG',
+    'Psycho.JPG',
+    'Rakthacharitra.JPG',
+    'Requiem.JPG',
+    'Rockstar.JPG',
+    'SINNERS.JPG',
+    'Salaar.JPG',
+    'Scarface.JPG',
+    'Seven.JPG',
+    'Spirit.JPG',
+    'The-Godfather.JPG'
+  ];
+
+  function positionPoster(poster, bringForward = false) {
+    const angle = Number(poster.dataset.angle);
+    const radius = window.innerWidth <= 600 ? 300 : 480;
+    const depth = radius + (bringForward ? 100 : 0);
+
+    poster.style.transform =
+      `rotateY(${angle}deg) translateZ(${depth}px) scale(${bringForward ? 1.2 : 1})`;
+  }
+
+  posterFiles.forEach((file, index) => {
+    const poster = document.createElement('img');
+
+    poster.className = 'cinema-poster';
+    poster.src = `film-posters/${file}`;
+    poster.alt = file.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+    poster.dataset.angle = (360 / posterFiles.length) * index;
+    poster.loading = 'eager';
+    poster.decoding = 'async';
+
+    positionPoster(poster);
+    orbit.appendChild(poster);
+
+    poster.addEventListener('click', () => {
+      const wasActive = poster.classList.contains('active');
+
+      orbit.querySelectorAll('.cinema-poster').forEach((item) => {
+        item.classList.remove('active');
+        positionPoster(item);
+      });
+
+      if (wasActive) {
+        orbit.style.animationPlayState = 'running';
+      } else {
+        poster.classList.add('active');
+        positionPoster(poster, true);
+        orbit.style.animationPlayState = 'paused';
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    orbit.querySelectorAll('.cinema-poster').forEach((poster) => {
+      positionPoster(poster, poster.classList.contains('active'));
+    });
+  });
+})();
