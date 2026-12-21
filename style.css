@@ -3893,8 +3893,8 @@ a:focus-visible {
 
 .cinema-poster {
   position: absolute;
-  left: 0;
-  top: 0;
+  left: 50%;
+  top: 50%;
   width: 105px;
   height: 155px;
   object-fit: contain;
