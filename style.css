@@ -3881,9 +3881,8 @@ a:focus-visible {
   justify-content: center;
   perspective: 1400px;
   pointer-events: none;
-  overflow: hidden;
+  transform-style: preserve-3d;
 }
-
 .cinema-orbit {
   position: relative;
   width: 1px;
