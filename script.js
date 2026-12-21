@@ -1033,18 +1033,16 @@ const cameraY = 25 + progress * 35;
     'The-Godfather.JPG'
   ];
 
-  function positionPoster(poster, bringForward = false) {
-  const angle = Number(poster.dataset.angle);
-  const radius = window.innerWidth <= 600 ? 155 : 300;
-  const depth = bringForward ? radius + 100 : radius;
+  function positionPoster(poster, selected = false) {
+    const angle = Number(poster.dataset.angle) * Math.PI / 180;
+    const radius = window.innerWidth <= 600 ? 160 : 340;
 
-  poster.style.transform = `
-    translate(-50%, -50%)
-    rotateY(${angle}deg)
-    translateZ(${depth}px)
-    scale(${bringForward ? 1.2 : 1})
-  `;
-}
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    poster.style.transform =
+      `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${selected ? 1.5 : 1})`;
+  }
 
   posterFiles.forEach((file, index) => {
     const poster = document.createElement('img');
@@ -1062,7 +1060,7 @@ const cameraY = 25 + progress * 35;
     poster.addEventListener('click', () => {
       const wasActive = poster.classList.contains('active');
 
-      orbit.querySelectorAll('.cinema-poster').forEach((item) => {
+      orbit.querySelectorAll('.cinema-poster').forEach(item => {
         item.classList.remove('active');
         positionPoster(item);
       });
@@ -1078,7 +1076,7 @@ const cameraY = 25 + progress * 35;
   });
 
   window.addEventListener('resize', () => {
-    orbit.querySelectorAll('.cinema-poster').forEach((poster) => {
+    orbit.querySelectorAll('.cinema-poster').forEach(poster => {
       positionPoster(poster, poster.classList.contains('active'));
     });
   });
