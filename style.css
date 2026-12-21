@@ -3870,3 +3870,90 @@ a:focus-visible {
 .animals-detail .opening-number {
   color: #B34A50;
 }
+/* CINEMA MUSEUM — 3D POSTER ORBIT */
+
+.cinema-museum {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cinema-orbit {
+  position: relative;
+  width: 1px;
+  height: 1px;
+  transform-style: preserve-3d;
+  animation: cinemaRotation 100s linear infinite;
+}
+
+.cinema-poster {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 105px;
+  height: 155px;
+  object-fit: contain;
+  padding: 3px;
+  background: #111;
+  border: 1px solid rgba(198,166,107,.55);
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.8),
+    0 0 18px rgba(198,166,107,.12);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  opacity: .68;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity .5s, filter .5s;
+}
+
+.cinema-poster:hover,
+.cinema-poster.active {
+  opacity: 1;
+  filter: brightness(1.2);
+}
+
+@keyframes cinemaRotation {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.hero-center {
+  z-index: 3;
+}
+
+.hero-kicker,
+.hero-foot {
+  z-index: 3;
+}
+
+@media (max-width: 600px) {
+  .cinema-poster {
+    width: 65px;
+    height: 98px;
+  }
+
+  .cinema-orbit {
+    transform: scale(.72);
+  }
+
+  .hero h1 {
+    font-size: clamp(76px, 17vw, 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-orbit {
+    animation: none;
+  }
+}
