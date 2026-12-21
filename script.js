@@ -994,8 +994,7 @@ const cameraY = 25 + progress * 35;
 
   observer.observe(title);
 })();
-
-/* CINEMA MUSEUM — 29 FILM POSTERS */
+/* CINEMA MUSEUM — 3D ROTATING RING */
 
 (() => {
   const orbit = document.getElementById('cinema-orbit');
@@ -1033,36 +1032,23 @@ const cameraY = 25 + progress * 35;
     'The-Godfather.JPG'
   ];
 
-  function positionPoster(poster, selected = false) {
-    const angle = Number(poster.dataset.angle) * Math.PI / 180;
-    const radius = window.innerWidth <= 600 ? 160 : 340;
-
-    const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius;
-
-    poster.style.transform =
-      `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${selected ? 1.5 : 1})`;
-  }
-
   posterFiles.forEach((file, index) => {
     const poster = document.createElement('img');
+    const angle = (360 / posterFiles.length) * index;
 
     poster.className = 'cinema-poster';
     poster.src = `/Nitinjr11/film-posters/${encodeURIComponent(file)}`;
-    poster.onerror = () => {
-  poster.style.border = '2px solid red';
-  poster.alt = 'Image failed to load: ' + file;
-};
-
-poster.onload = () => {
-  poster.style.borderColor = 'rgba(198,166,107,.55)';
-};
     poster.alt = file.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
-    poster.dataset.angle = (360 / posterFiles.length) * index;
-    poster.loading = 'eager';
-    poster.decoding = 'async';
+    poster.dataset.angle = angle;
 
-    positionPoster(poster);
+    poster.onerror = () => {
+      poster.style.border = '2px solid red';
+      console.error('Poster failed:', file);
+    };
+
+    poster.style.transform =
+      `translate(-50%, -50%) rotateY(${angle}deg) translateZ(var(--orbit-radius))`;
+
     orbit.appendChild(poster);
 
     poster.addEventListener('click', () => {
@@ -1070,22 +1056,16 @@ poster.onload = () => {
 
       orbit.querySelectorAll('.cinema-poster').forEach(item => {
         item.classList.remove('active');
-        positionPoster(item);
       });
 
       if (wasActive) {
-        orbit.style.animationPlayState = 'running';
+        orbit.style.animation = 'cinemaRotation 100s linear infinite';
+        orbit.style.transform = '';
       } else {
+        orbit.style.animation = 'none';
+        orbit.style.transform = `rotateY(${-angle}deg)`;
         poster.classList.add('active');
-        positionPoster(poster, true);
-        orbit.style.animationPlayState = 'paused';
       }
-    });
-  });
-
-  window.addEventListener('resize', () => {
-    orbit.querySelectorAll('.cinema-poster').forEach(poster => {
-      positionPoster(poster, poster.classList.contains('active'));
     });
   });
 })();
