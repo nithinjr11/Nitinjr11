@@ -1034,13 +1034,17 @@ const cameraY = 25 + progress * 35;
   ];
 
   function positionPoster(poster, bringForward = false) {
-    const angle = Number(poster.dataset.angle);
-    const radius = window.innerWidth <= 600 ? 300 : 480;
-    const depth = radius + (bringForward ? 100 : 0);
+  const angle = Number(poster.dataset.angle);
+  const radius = window.innerWidth <= 600 ? 240 : 390;
+  const depth = bringForward ? radius + 100 : radius;
 
-    poster.style.transform =
-      `rotateY(${angle}deg) translateZ(${depth}px) scale(${bringForward ? 1.2 : 1})`;
-  }
+  poster.style.transform = `
+    translate(-50%, -50%)
+    rotateY(${angle}deg)
+    translateZ(${depth}px)
+    scale(${bringForward ? 1.2 : 1})
+  `;
+}
 
   posterFiles.forEach((file, index) => {
     const poster = document.createElement('img');
