@@ -1048,7 +1048,15 @@ const cameraY = 25 + progress * 35;
     const poster = document.createElement('img');
 
     poster.className = 'cinema-poster';
-    poster.src = `film-posters/${file}`;
+    poster.src = `/Nitinjr11/film-posters/${encodeURIComponent(file)}`;
+    poster.onerror = () => {
+  poster.style.border = '2px solid red';
+  poster.alt = 'Image failed to load: ' + file;
+};
+
+poster.onload = () => {
+  poster.style.borderColor = 'rgba(198,166,107,.55)';
+};
     poster.alt = file.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
     poster.dataset.angle = (360 / posterFiles.length) * index;
     poster.loading = 'eager';
