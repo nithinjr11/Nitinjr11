@@ -3870,7 +3870,8 @@ a:focus-visible {
 .animals-detail .opening-number {
   color: #B34A50;
 }
-/* CINEMA MUSEUM — 3D POSTER ORBIT */
+
+/* CINEMA MUSEUM — 3D ROTATING CYLINDER */
 
 .cinema-museum {
   position: absolute;
@@ -3880,14 +3881,18 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   perspective: 1400px;
+  -webkit-perspective: 1400px;
   pointer-events: none;
   transform-style: preserve-3d;
 }
+
 .cinema-orbit {
+  --orbit-radius: 500px;
   position: relative;
-  width: 1px;
-  height: 1px;
+  width: 0;
+  height: 0;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   animation: cinemaRotation 100s linear infinite;
 }
 
@@ -3900,13 +3905,13 @@ a:focus-visible {
   object-fit: contain;
   padding: 3px;
   background: #111;
-  border: 1px solid rgba(198,166,107,.55);
-  box-shadow:
-    0 12px 35px rgba(0,0,0,.8),
-    0 0 18px rgba(198,166,107,.12);
+  border: 1px solid rgba(198,166,107,.65);
+  box-shadow: 0 12px 35px rgba(0,0,0,.8),
+              0 0 18px rgba(198,166,107,.12);
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transform-style: preserve-3d;
-  opacity: .68;
+  opacity: .78;
   pointer-events: auto;
   cursor: pointer;
   transition: opacity .5s, filter .5s;
@@ -3919,12 +3924,8 @@ a:focus-visible {
 }
 
 @keyframes cinemaRotation {
-  from {
-    transform: rotateZ(0deg);
-  }
-  to {
-    transform: rotateZ(360deg);
-  }
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
 }
 
 .hero-center {
@@ -3937,6 +3938,15 @@ a:focus-visible {
 }
 
 @media (max-width: 600px) {
+  .cinema-museum {
+    perspective: 900px;
+    -webkit-perspective: 900px;
+  }
+
+  .cinema-orbit {
+    --orbit-radius: 300px;
+  }
+
   .cinema-poster {
     width: 65px;
     height: 98px;
